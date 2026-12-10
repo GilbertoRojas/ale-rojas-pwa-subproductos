@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es-MX" style="--acento:#17151a">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ale Rojas · Lista de espera</title>
+  <meta name="description" content="Agenda en Ale Rojas · Salón y Spa y, si el día está lleno, anótate para que te avisemos cuando se libere un lugar.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#17151a">
+  <link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/iconos/favicon-48.png">
+  <link rel="stylesheet" href="/estilo.css">
+  <style>
+    .pestanas { display: flex; gap: 6px; overflow-x: auto; max-width: 1080px; margin: 0 auto; padding: 0 18px 10px; }
+    .pestanas a { text-decoration: none; padding: 7px 14px; border-radius: 999px; font-size: .92rem; white-space: nowrap; color: var(--gris); border: 1px solid transparent; }
+    .pestanas a[aria-current="page"] { background: var(--tinta); color: #fff; }
+    .pestanas a:not([aria-current]):hover { border-color: var(--linea); background: #fff; }
+    .vista { display: none; }
+    .vista.activa { display: block; }
+    .dias { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .dia { flex: none; border: 1px solid var(--linea); background: #fff; border-radius: 12px; padding: 8px 12px; text-align: center; cursor: pointer; font: inherit; min-width: 74px; }
+    .dia small { display: block; color: var(--gris); font-size: .75rem; text-transform: capitalize; }
+    .dia strong { font-size: 1.15rem; }
+    .dia[aria-pressed="true"] { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+    .dia[aria-pressed="true"] small { color: #d9d3e0; }
+    .horas { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); }
+    .hora { font: inherit; padding: 9px 0; border-radius: 10px; border: 1px solid var(--linea); background: #fff; cursor: pointer; }
+    .hora:hover:not(:disabled) { border-color: var(--dorado); background: var(--dorado-suave); }
+    .hora:disabled { background: var(--arena); color: #b2abb9; text-decoration: line-through; cursor: not-allowed; }
+    .lleno { border: 1px dashed var(--dorado); background: #fffdf7; }
+    .fila-cita { display: grid; grid-template-columns: 70px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--linea); }
+    .fila-cita:last-child { border-bottom: 0; }
+    .fila-cita.cancelada { opacity: .5; }
+    dialog { border: 1px solid var(--linea); border-radius: 18px; padding: 20px; max-width: 420px; width: calc(100% - 32px); box-shadow: var(--sombra); }
+    dialog::backdrop { background: rgba(23, 21, 26, .45); }
+    .bloque-api { font-family: var(--mono); font-size: .8rem; }
+  </style>
+</head>
+<body>
+  <div class="banner banner--offline" role="status">Sin conexión · lo que hagas se envía cuando vuelva la red</div>
+  <div class="banner banner--info" id="bandaInfo" role="status"></div>
+
+  <header class="cabecera">
+    <div class="cabecera__fila">
+      <img class="cabecera__logo" src="/iconos/logo-160.png" alt="" width="46" height="46">
+      <div class="cabecera__marca">
+        <strong>Lista de espera</strong>
+        <span>Ale Rojas · Salón y Spa</span>
+      </div>
+      <div class="cabecera__fin">
+        <span class="chip chip--acento ocultar-movil">Subproducto 7 · Backend</span>
+        <span class="chip chip--borde" id="chipServidor">API: …</span>
+      </div>
+    </div>
+    <nav class="pestanas" aria-label="Secciones">
+      <a href="#agendar">Agendar</a>
+      <a href="#mis-avisos">Mis avisos</a>
+      <a href="#panel">Panel del salón</a>
+      <a href="#api">API</a>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <!-- ======================= AGENDAR ======================= -->
+    <section class="vista" id="vista-agendar">
+      <h1>Agenda tu cita</h1>
+      <p class="muted">Si el día que quieres ya está lleno, anótate y te avisamos con una notificación en cuanto alguien cancele.</p>
+      <div class="tarjeta">
+        <div class="campos">
+          <div class="campo"><label for="servicio">Servicio</label><select id="servicio"></select></div>
+          <div class="campo"><label for="fechaOtra">Otro día</label><input type="date" id="fechaOtra"></div>
+        </div>
+        <div class="dias" id="dias" role="group" aria-label="Elige el día"></div>
+      </div>
+
+      <div class="seccion" style="margin-top:20px">
+        <header><h2 id="tituloHoras">Horarios</h2><span class="chip" id="fuenteHoras"></span></header>
+        <div class="horas" id="horas"></div>
+        <div class="tarjeta lleno oculto" id="cajaLleno" style="margin-top:14px">
+          <h3>Este día ya está lleno para <span id="servicioLleno"></span></h3>
+          <p class="pequeno">Anótate en la lista de espera: si alguien cancela y tu servicio cabe en el hueco, te llega una notificación. Máximo 3 esperas activas por persona.</p>
+          <button class="boton" type="button" id="botonAvisame">Avísame si se libera un lugar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= MIS AVISOS ======================= -->
+    <section class="vista" id="vista-mis-avisos">
+      <h1>Mis avisos</h1>
+      <div class="dos-col">
+        <div class="tarjeta">
+          <h3>Lugares que estás esperando</h3>
+          <div class="campos" style="align-items:end">
+            <div class="campo"><label for="miTelefono">Tu teléfono</label><input id="miTelefono" inputmode="numeric" maxlength="10" placeholder="10 dígitos"></div>
+            <div class="campo"><button class="boton boton--borde" type="button" id="botonBuscarMias">Consultar</button></div>
+          </div>
+          <div id="misEsperas"><p class="muted pequeno">Escribe tu teléfono para ver tus esperas.</p></div>
+        </div>
+        <div class="tarjeta">
+          <h3>Notificaciones en este equipo</h3>
+          <p class="estado" id="estPush"><i class="punto"></i>—</p>
+          <p class="muted pequeno">Se ligan a tu teléfono: así el servidor sabe a qué equipo avisarte cuando se libere tu lugar.</p>
+          <button class="boton" type="button" id="botonActivarPush">Activar avisos</button>
+          <hr class="separador">
+          <h3>Pendientes de enviar</h3>
+          <p class="muted pequeno">Lo que hiciste sin conexión. Se manda solo con <strong>Background Sync</strong> o al volver la red.</p>
+          <div id="pendientes"><p class="muted pequeno">Nada pendiente.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= PANEL ======================= -->
+    <section class="vista" id="vista-panel">
+      <h1>Panel del salón</h1>
+      <p class="muted">Modo demostración: cancela una cita de un día lleno y la API avisa a quien está en la lista de espera.</p>
+      <div class="tarjeta" style="margin-bottom:16px">
+        <div class="campos" style="align-items:end">
+          <div class="campo"><label for="fechaPanel">Día</label><input type="date" id="fechaPanel"></div>
+          <div class="campo"><p class="muted pequeno" id="resumenPanel" style="margin:0"></p></div>
+        </div>
+      </div>
+      <div class="dos-col">
+        <div class="tarjeta"><h3>Citas del día</h3><div id="listaCitas"></div></div>
+        <div class="tarjeta"><h3>Lista de espera del día</h3><div id="listaEsperas"></div><p class="resultado pequeno" id="resultadoPanel"></p></div>
+      </div>
+    </section>
+
+    <!-- ======================= API ======================= -->
+    <section class="vista" id="vista-api">
+      <h1>Evidencia: la API del backend</h1>
+      <p class="muted">Servidor Node.js + Express. Documentación completa en <a href="/api.html">/api.html</a>.</p>
+      <div class="dos-col">
+        <div class="tarjeta tarjeta--evidencia">
+          <h3>GET /api/salud</h3>
+          <pre class="codigo" id="salud">…</pre>
+          <button class="boton boton--borde boton--chico" type="button" id="botonSalud">Consultar otra vez</button>
+        </div>
+        <div class="tarjeta tarjeta--evidencia">
+          <h3>Prueba cualquier GET</h3>
+          <div class="campo"><label for="rutaPrueba">Ruta</label><input id="rutaPrueba" class="bloque-api" value="/api/servicios"></div>
+          <button class="boton boton--chico" type="button" id="botonProbar">Enviar</button>
+          <pre class="codigo" id="respuestaPrueba">…</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dialogo">
+    <form method="dialog" id="formDialogo">
+      <h2 id="dialogoTitulo">Tus datos</h2>
+      <p class="muted pequeno" id="dialogoTexto"></p>
+      <div class="campo"><label for="dNombre">Nombre</label><input id="dNombre" autocomplete="given-name" required minlength="2" maxlength="60"></div>
+      <div class="campo"><label for="dTelefono">Teléfono (WhatsApp)</label><input id="dTelefono" inputmode="numeric" autocomplete="tel-national" required pattern="\d{10}" maxlength="10" placeholder="10 dígitos"></div>
+      <p class="pequeno" id="dialogoError" style="color:var(--peligro)"></p>
+      <div class="botones">
+        <button class="boton" type="submit" value="ok" id="dialogoOk">Confirmar</button>
+        <button class="boton boton--borde" type="submit" value="cancelar" formnovalidate>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="pie">
+    Subproducto 7 · Aportación Backend (lista de espera) — Aplicaciones Web Progresivas · Gilberto Rojas Juárez · UTP<br>
+    App principal: <a href="https://estetica-qogl.onrender.com" rel="noopener">estetica-qogl.onrender.com</a> ·
+    Material de clase: <a href="https://web.dev/learn/pwa/welcome?hl=es-419" rel="noopener">web.dev/learn/pwa</a>
+  </footer>
+
+  <script src="/cola.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

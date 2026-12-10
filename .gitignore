@@ -1,0 +1,8 @@
+node_modules/
+# datos que crean los servidores al correr (suscripciones, agenda, llaves locales)
+6-notificaciones/datos/
+7-backend/datos/
+*.tmp
+.env
+.DS_Store
+Thumbs.db

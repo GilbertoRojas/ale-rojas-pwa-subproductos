@@ -1,0 +1,92 @@
+{
+  "actualizado": "2026-12-10",
+  "moneda": "MXN",
+  "servicios": [
+    {
+      "nombre": "Manicura y pedicura",
+      "categoria": "Uñas",
+      "minutos": 90,
+      "precio": 350
+    },
+    {
+      "nombre": "Limpieza facial",
+      "categoria": "Facial",
+      "minutos": 60,
+      "precio": 450
+    },
+    {
+      "nombre": "Maquillaje",
+      "categoria": "Facial",
+      "minutos": 60,
+      "precio": 450
+    },
+    {
+      "nombre": "Depilación con cera",
+      "categoria": "Facial",
+      "minutos": 30,
+      "precio": 150
+    },
+    {
+      "nombre": "Laminado de cejas",
+      "categoria": "Facial",
+      "minutos": 60,
+      "precio": 400
+    },
+    {
+      "nombre": "Tratamiento capilar",
+      "categoria": "Cabello",
+      "minutos": 60,
+      "precio": 350
+    },
+    {
+      "nombre": "Corte y peinado",
+      "categoria": "Cabello",
+      "minutos": 60,
+      "precio": 250
+    },
+    {
+      "nombre": "Aplicación de tinte",
+      "categoria": "Cabello",
+      "minutos": 120,
+      "precio": 600
+    },
+    {
+      "nombre": "Body y face painting",
+      "categoria": "Arte",
+      "minutos": 60,
+      "precio": 300
+    }
+  ],
+  "galeria": [
+    {
+      "archivo": "/galeria/unas-nude-dorado.svg",
+      "titulo": "Nude con línea dorada",
+      "tipo": "Uñas"
+    },
+    {
+      "archivo": "/galeria/unas-lila-francesa.svg",
+      "titulo": "Francesa lila",
+      "tipo": "Uñas"
+    },
+    {
+      "archivo": "/galeria/unas-flores.svg",
+      "titulo": "Flores pintadas a mano",
+      "tipo": "Uñas"
+    },
+    {
+      "archivo": "/galeria/tinte-cobrizo.svg",
+      "titulo": "Cobrizo",
+      "tipo": "Tinte"
+    },
+    {
+      "archivo": "/galeria/tinte-chocolate.svg",
+      "titulo": "Chocolate con luces",
+      "tipo": "Tinte"
+    },
+    {
+      "archivo": "/galeria/tinte-rubio-cenizo.svg",
+      "titulo": "Rubio cenizo",
+      "tipo": "Tinte"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es-MX" style="--acento:#a8843c">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ale Rojas · Horarios del salón</title>
+  <meta name="description" content="Horario, avisos y servicios del salón Ale Rojas. Muestra en vivo el ciclo de vida de su service worker.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#a8843c">
+  <link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/iconos/favicon-48.png">
+  <link rel="stylesheet" href="/estilo.css">
+  <style>
+    .ciclo { padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; margin: 6px 0 16px; counter-reset: paso; }
+    .ciclo li { overflow-wrap: anywhere; list-style: none; background: var(--arena); border-radius: 12px; padding: 10px; font-size: .85rem; position: relative; border: 2px solid transparent; }
+    .ciclo li::before { counter-increment: paso; content: counter(paso); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fff; font-weight: 600; margin-right: 6px; font-size: .78rem; }
+    .ciclo li strong { display: block; margin-top: 4px; }
+    .ciclo li.hecho { background: var(--dorado-suave); }
+    .ciclo li.actual { border-color: var(--acento); background: #fff; box-shadow: var(--sombra); }
+    .trabajadores { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 14px; }
+    .trabajador { border: 1px dashed var(--linea); border-radius: 12px; padding: 10px 12px; }
+    .trabajador small { color: var(--gris); display: block; font-size: .78rem; }
+    .trabajador.tiene { border-style: solid; border-color: var(--acento); background: #fffdf7; }
+    .aviso-salon { border-left: 4px solid var(--acento); }
+    .dias td.hoy { font-weight: 600; background: var(--dorado-suave); }
+    #bandaActualizar .boton { margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <div class="banner banner--offline" role="status">Sin conexión · la app sigue funcionando gracias al service worker</div>
+  <div class="banner banner--info" id="bandaActualizar" role="status">
+    <span>Hay una versión nueva del service worker en espera.</span>
+    <button class="boton boton--acento boton--chico" type="button" id="botonActualizarBanda">Actualizar ahora</button>
+  </div>
+
+  <header class="cabecera">
+    <div class="cabecera__fila">
+      <img class="cabecera__logo" src="/iconos/logo-160.png" alt="" width="46" height="46">
+      <div class="cabecera__marca">
+        <strong>Horarios del salón</strong>
+        <span>Ale Rojas · Salón y Spa</span>
+      </div>
+      <div class="cabecera__fin">
+        <span class="chip chip--acento ocultar-movil">Subproducto 3 · Service Worker</span>
+        <span class="chip chip--borde" id="chipControl">SW: —</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="portada">
+      <div class="portada__texto">
+        <span class="chip" id="estadoSalon">Calculando…</span>
+        <h1>¿A qué hora te atendemos?</h1>
+        <p>Horario de la semana, avisos del salón y duración de cada servicio. Todo queda guardado por el
+          <strong>service worker</strong>, así que también abre sin internet.</p>
+        <div class="botones">
+          <a class="boton" href="https://estetica-qogl.onrender.com/reservar" rel="noopener">Agendar cita</a>
+          <a class="boton boton--borde" href="#sw">Ver el service worker</a>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <h3>Horario de la semana</h3>
+        <div class="tabla-envoltura"><table class="dias"><tbody id="tablaHorario"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <header><h2>Avisos del salón</h2><p id="fuenteAvisos" class="pequeno"></p></header>
+      <div class="rejilla" id="avisos"></div>
+    </section>
+
+    <section class="seccion">
+      <header><h2>¿Cuánto dura cada servicio?</h2></header>
+      <div class="tabla-envoltura"><table><thead><tr><th>Servicio</th><th>Categoría</th><th>Duración</th></tr></thead><tbody id="tablaServicios"></tbody></table></div>
+    </section>
+
+    <section class="seccion" id="sw">
+      <header><h2>Evidencia: el service worker en vivo</h2><p>Archivo <code>/sw.js</code> · alcance <code>/</code></p></header>
+      <div class="tarjeta tarjeta--evidencia">
+        <h3>Ciclo de vida</h3>
+        <ol class="ciclo" id="ciclo">
+          <li data-paso="registro"><strong>Registro</strong>navigator.serviceWorker.register()</li>
+          <li data-paso="install"><strong>Instalación</strong>evento install: guarda el app shell</li>
+          <li data-paso="waiting"><strong>En espera</strong>hay otra versión activa</li>
+          <li data-paso="activate"><strong>Activación</strong>evento activate: borra cachés viejas</li>
+          <li data-paso="control"><strong>Controla</strong>atiende fetch y message</li>
+        </ol>
+
+        <div class="trabajadores">
+          <div class="trabajador" id="wInstalando"><small>installing</small><span>—</span></div>
+          <div class="trabajador" id="wEspera"><small>waiting</small><span>—</span></div>
+          <div class="trabajador" id="wActivo"><small>active</small><span>—</span></div>
+        </div>
+
+        <div class="botones">
+          <button class="boton boton--acento" type="button" id="botonNuevaVersion">Publicar nueva versión</button>
+          <button class="boton boton--borde" type="button" id="botonActualizar" disabled>Activar versión en espera</button>
+          <button class="boton boton--borde" type="button" id="botonBuscar">Buscar actualización (update)</button>
+          <button class="boton boton--borde" type="button" id="botonVersion">Preguntar versión (message)</button>
+          <button class="boton boton--peligro" type="button" id="botonQuitar">Desregistrar</button>
+        </div>
+        <p class="muted pequeno resultado" id="resultado">“Publicar nueva versión” registra <code>/sw.js?v=N+1</code>: el navegador lo trata como un script distinto, instala la versión nueva y la deja en espera, igual que cuando se sube un sw.js modificado.</p>
+
+        <hr class="separador">
+        <header style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+          <h3 style="margin:0">Bitácora de eventos</h3>
+          <span class="muted pequeno">guardada en IndexedDB por el propio SW</span>
+          <label class="pequeno" style="margin:0 0 0 auto;display:flex;gap:6px;align-items:center"><input type="checkbox" id="verFetch" style="width:auto"> Mostrar eventos fetch</label>
+          <button class="boton boton--borde boton--chico" type="button" id="botonLimpiar">Limpiar</button>
+        </header>
+        <ul class="bitacora" id="bitacora"><li class="vacio">Sin eventos todavía.</li></ul>
+
+        <hr class="separador">
+        <h3>Pruébalo sin conexión</h3>
+        <p class="pequeno">Activa el modo avión (o en Chrome: F12 → Application → Service Workers → <strong>Offline</strong>) y recarga: la página, los avisos y el horario salen de la caché.
+          Una página que no se guardó, como <a href="/promociones">/promociones</a>, muestra la página <code>offline.html</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    Subproducto 3 · Service Worker — Aplicaciones Web Progresivas · Gilberto Rojas Juárez · UTP<br>
+    App principal: <a href="https://estetica-qogl.onrender.com" rel="noopener">estetica-qogl.onrender.com</a> ·
+    Material de clase: <a href="https://web.dev/learn/pwa/welcome?hl=es-419" rel="noopener">web.dev/learn/pwa</a>
+  </footer>
+
+  <script src="/bitacora.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

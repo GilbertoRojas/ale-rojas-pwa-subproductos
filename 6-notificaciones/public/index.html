@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es-MX" style="--acento:#b9567d">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ale Rojas · Recordatorios</title>
+  <meta name="description" content="Recordatorios de cita y promociones del salón Ale Rojas con notificaciones push.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#b9567d">
+  <link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/iconos/favicon-48.png">
+  <link rel="stylesheet" href="/estilo.css">
+  <style>
+    .pasos-push { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); counter-reset: paso; }
+    .paso { position: relative; padding-top: 22px; }
+    .paso::before { counter-increment: paso; content: counter(paso); position: absolute; top: -14px; left: 16px; width: 30px; height: 30px; border-radius: 50%; background: var(--acento); color: #fff; display: grid; place-items: center; font-weight: 600; }
+    .paso .estado { margin: 4px 0 10px; }
+    .lista-soporte { list-style: none; padding: 0; margin: 0 0 8px; font-size: .9rem; }
+    .lista-soporte li { display: flex; gap: 8px; align-items: center; padding: 2px 0; }
+    .flujo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .85rem; margin: 6px 0 0; }
+    .flujo span { background: var(--arena); border-radius: 8px; padding: 6px 10px; }
+    .flujo i { color: var(--gris); font-style: normal; }
+    .pruebas { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .pruebas .tarjeta { display: flex; flex-direction: column; gap: 8px; }
+    .pruebas .boton { align-self: flex-start; margin-top: auto; }
+    .datos-sus { font-family: var(--mono); font-size: .78rem; background: var(--arena); border-radius: 8px; padding: 8px 10px; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <div class="banner banner--offline" role="status">Sin conexión · las notificaciones push llegarán cuando vuelva la red</div>
+  <div class="banner banner--info" id="bandaAccion" role="status"></div>
+
+  <header class="cabecera">
+    <div class="cabecera__fila">
+      <img class="cabecera__logo" src="/iconos/logo-160.png" alt="" width="46" height="46">
+      <div class="cabecera__marca">
+        <strong>Recordatorios</strong>
+        <span>Ale Rojas · Salón y Spa</span>
+      </div>
+      <div class="cabecera__fin">
+        <span class="chip chip--acento ocultar-movil">Subproducto 6 · Notificaciones</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="portada">
+      <div class="portada__texto">
+        <h1>Que no se te pase tu cita</h1>
+        <p>Activa los avisos y el salón te recuerda tu cita un día antes, te avisa si se libera un lugar y te manda promociones.
+          Llegan aunque la app esté cerrada, gracias a las <strong>notificaciones push</strong>.</p>
+        <div class="flujo" aria-label="Recorrido de una notificación push">
+          <span>Servidor del salón</span><i>→ firma VAPID →</i><span>Servicio push del navegador</span><i>→</i><span>Service worker</span><i>→</i><span>Notificación</span>
+        </div>
+      </div>
+      <div class="tarjeta tarjeta--suave">
+        <h3>Tu próxima cita (ejemplo)</h3>
+        <div class="campos">
+          <div class="campo"><label for="servicio">Servicio</label>
+            <select id="servicio"></select></div>
+          <div class="campo"><label for="hora">Hora</label>
+            <input id="hora" type="time" value="17:00" min="08:00" max="20:00" step="1800"></div>
+        </div>
+        <p class="muted pequeno" style="margin:0">Se usa en el recordatorio de la prueba 3.</p>
+      </div>
+    </section>
+
+    <section class="seccion" id="activar">
+      <header><h2>Activa los avisos en 3 pasos</h2></header>
+      <div class="pasos-push">
+        <article class="tarjeta paso">
+          <h3>¿Tu navegador puede?</h3>
+          <ul class="lista-soporte" id="soporte"></ul>
+          <p class="muted pequeno" id="notaIOS"></p>
+        </article>
+        <article class="tarjeta paso">
+          <h3>Dar permiso</h3>
+          <span class="estado" id="estPermiso"><i class="punto"></i>—</span>
+          <p class="muted pequeno">El navegador pregunta una sola vez. Si lo bloqueaste, se cambia en el candado de la barra de direcciones.</p>
+          <button class="boton boton--acento" type="button" id="botonPermiso">Permitir notificaciones</button>
+        </article>
+        <article class="tarjeta paso">
+          <h3>Suscribirte</h3>
+          <span class="estado" id="estSuscripcion"><i class="punto"></i>—</span>
+          <div class="datos-sus oculto" id="datosSuscripcion"></div>
+          <div class="botones" style="margin-top:10px">
+            <button class="boton boton--acento" type="button" id="botonSuscribir">Suscribirme</button>
+            <button class="boton boton--peligro oculto" type="button" id="botonCancelar">Cancelar suscripción</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion" id="probar">
+      <header><h2>Pruébalo</h2><p>Puedes cerrar la pestaña después de la prueba 3: el aviso llega igual.</p></header>
+      <div class="pruebas">
+        <article class="tarjeta">
+          <h3>1 · Notificación local</h3>
+          <p class="pequeno muted">La crea el service worker con <code>showNotification()</code>, sin servidor. Sirve para avisos inmediatos de la propia app.</p>
+          <button class="boton" type="button" id="botonLocal">Mostrar notificación</button>
+        </article>
+        <article class="tarjeta">
+          <h3>2 · Push desde el servidor</h3>
+          <p class="pequeno muted">El servidor llama a <code>webpush.sendNotification()</code>; el mensaje viaja cifrado por el servicio push.</p>
+          <button class="boton requiere-sus" type="button" id="botonPush">Enviar push ahora</button>
+        </article>
+        <article class="tarjeta">
+          <h3>3 · Recordatorio de cita</h3>
+          <p class="pequeno muted">El servidor lo manda en 10 segundos, con botones <strong>Confirmar</strong> y <strong>Reprogramar</strong>.</p>
+          <button class="boton requiere-sus" type="button" id="botonRecordatorio">Programar en 10 s</button>
+        </article>
+        <article class="tarjeta">
+          <h3>4 · Promoción con imagen</h3>
+          <p class="pequeno muted">Push con imagen grande y un botón “Agendar” que abre la app principal del salón.</p>
+          <button class="boton requiere-sus" type="button" id="botonPromo">Enviar promoción</button>
+        </article>
+      </div>
+      <p class="muted pequeno resultado" id="resultado"></p>
+    </section>
+
+    <section class="seccion" id="evidencia">
+      <header><h2>Evidencia: lo que registró el service worker</h2><p>Eventos <code>push</code>, <code>notificationclick</code> y <code>notificationclose</code>, guardados en IndexedDB.</p></header>
+      <div class="tarjeta tarjeta--evidencia">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:8px">
+          <button class="boton boton--borde boton--chico" type="button" id="botonLimpiar">Limpiar</button>
+        </div>
+        <ul class="bitacora" id="bitacora"><li class="vacio">Sin eventos todavía.</li></ul>
+        <hr class="separador">
+        <h3>Opciones que usa cada notificación</h3>
+        <pre class="codigo" id="opciones"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    Subproducto 6 · Notificaciones push — Aplicaciones Web Progresivas · Gilberto Rojas Juárez · UTP<br>
+    App principal: <a href="https://estetica-qogl.onrender.com" rel="noopener">estetica-qogl.onrender.com</a> ·
+    Material de clase: <a href="https://web.dev/learn/pwa/welcome?hl=es-419" rel="noopener">web.dev/learn/pwa</a>
+  </footer>
+
+  <script src="/bitacora.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

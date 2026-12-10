@@ -1,0 +1,13 @@
+{
+  "vigencia": "Diciembre 2026",
+  "promociones": [
+    {
+      "titulo": "Martes de uñas",
+      "detalle": "Manicura y pedicura con 15 % de descuento los martes."
+    },
+    {
+      "titulo": "Tinte + tratamiento",
+      "detalle": "Aplicación de tinte con tratamiento capilar a $850."
+    }
+  ]
+}

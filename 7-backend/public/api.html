@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es-MX" style="--acento:#17151a">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API · Lista de espera · Ale Rojas</title>
+  <meta name="theme-color" content="#17151a">
+  <link rel="icon" type="image/png" sizes="48x48" href="/iconos/favicon-48.png">
+  <link rel="stylesheet" href="/estilo.css">
+  <style>
+    .ruta { margin-bottom: 14px; }
+    .ruta h3 { font-family: var(--mono); font-size: 1rem; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .verbo { font-size: .75rem; padding: 2px 8px; border-radius: 6px; color: #fff; font-family: var(--mono); }
+    .GET { background: var(--exito); } .POST { background: var(--lila); } .DELETE { background: var(--peligro); }
+  </style>
+</head>
+<body>
+  <header class="cabecera"><div class="cabecera__fila">
+    <img class="cabecera__logo" src="/iconos/logo-160.png" alt="" width="46" height="46">
+    <div class="cabecera__marca"><strong>API de la lista de espera</strong><span>Ale Rojas · Salón y Spa</span></div>
+    <div class="cabecera__fin"><a class="boton boton--borde boton--chico" href="/#agendar">Volver a la app</a></div>
+  </div></header>
+
+  <main class="contenedor">
+    <h1>Documentación de la API</h1>
+    <p class="muted">Node.js 22 + Express 4 · respuestas JSON · errores con <code>{ "error": "mensaje" }</code> y su código HTTP.
+      Las peticiones que cambian datos desde otro sitio se rechazan (403) y hay un límite de 90 peticiones por minuto por IP (429).</p>
+
+    <h2 class="seccion">Consulta</h2>
+    <article class="tarjeta ruta"><h3><span class="verbo GET">GET</span>/api/salud</h3><p class="pequeno">Estado del servicio: fecha del salón, total de citas, esperas activas y suscripciones push.</p></article>
+    <article class="tarjeta ruta"><h3><span class="verbo GET">GET</span>/api/servicios</h3><p class="pequeno">Los 9 servicios (id, nombre, categoría, minutos, precio) y el horario por día de la semana.</p></article>
+    <article class="tarjeta ruta"><h3><span class="verbo GET">GET</span>/api/horarios?fecha=AAAA-MM-DD&amp;servicio=ID</h3>
+      <p class="pequeno">Horarios cada 30 min. Uno está libre si el servicio completo cabe antes del cierre, no se encima con otra cita y faltan al menos 30 min.</p>
+      <pre class="codigo">{ "fecha": "2026-12-11", "servicio": 7, "libres": 0,
+  "horarios": [ { "hora": "11:00", "disponible": false, "motivo": "ocupado" }, … ] }</pre></article>
+
+    <h2 class="seccion">Citas</h2>
+    <article class="tarjeta ruta"><h3><span class="verbo GET">GET</span>/api/citas?fecha=AAAA-MM-DD</h3><p class="pequeno">Agenda del día y su lista de espera, con nombre y teléfono ocultos a medias (para el panel).</p></article>
+    <article class="tarjeta ruta"><h3><span class="verbo POST">POST</span>/api/citas</h3>
+      <pre class="codigo">{ "servicioId": 4, "fecha": "2026-12-12", "hora": "12:30", "nombre": "Ana", "telefono": "2221234567" }</pre>
+      <p class="pequeno">201 con la cita · 409 si el horario ya no está libre · 400 si faltan datos. Si la clienta estaba en la lista de espera de ese día, su entrada pasa a <code>AGENDADA</code>.</p></article>
+    <article class="tarjeta ruta"><h3><span class="verbo DELETE">DELETE</span>/api/citas/:id</h3>
+      <p class="pequeno">Cancela la cita y libera el horario. Enseguida busca en la lista de espera de ese día a quien ahora le cabe su servicio y le manda una notificación push. Responde cuántas personas se avisaron:</p>
+      <pre class="codigo">{ "avisos": { "candidatos": 2, "avisadas": 1, "sinSuscripcion": 1 } }</pre></article>
+
+    <h2 class="seccion">Lista de espera</h2>
+    <article class="tarjeta ruta"><h3><span class="verbo GET">GET</span>/api/lista-espera?telefono=2221234567</h3><p class="pequeno">Las esperas vigentes de esa persona (o <code>?fecha=</code> para las de un día, con datos ocultos).</p></article>
+    <article class="tarjeta ruta"><h3><span class="verbo POST">POST</span>/api/lista-espera</h3>
+      <pre class="codigo">{ "servicioId": 7, "fecha": "2026-12-11", "nombre": "Ana", "telefono": "2221234567" }</pre>
+      <p class="pequeno">201 nueva · 200 si ya estaba anotada · 409 si ese día todavía hay lugar · 429 si ya espera 3 lugares.</p></article>
+    <article class="tarjeta ruta"><h3><span class="verbo DELETE">DELETE</span>/api/lista-espera/:id?telefono=2221234567</h3><p class="pequeno">Sale de la lista. Exige el mismo teléfono con el que se anotó (404 si no coincide).</p></article>
+
+    <h2 class="seccion">Notificaciones push</h2>
+    <article class="tarjeta ruta"><h3><span class="verbo GET">GET</span>/api/push/clave</h3><p class="pequeno">Llave pública VAPID para <code>pushManager.subscribe()</code>.</p></article>
+    <article class="tarjeta ruta"><h3><span class="verbo POST">POST</span>/api/push/suscripciones</h3>
+      <pre class="codigo">{ "suscripcion": { "endpoint": "https://fcm.googleapis.com/…", "keys": { "p256dh": "…", "auth": "…" } }, "telefono": "2221234567" }</pre>
+      <p class="pequeno">Liga la suscripción del equipo al teléfono de la clienta.</p></article>
+    <article class="tarjeta ruta"><h3><span class="verbo DELETE">DELETE</span>/api/push/suscripciones</h3><p class="pequeno">Cuerpo <code>{ "endpoint": "…" }</code>. Las suscripciones vencidas (404/410 del servicio push) se borran solas.</p></article>
+
+    <h2 class="seccion">Reglas</h2>
+    <ul>
+      <li>Máximo 3 esperas activas por teléfono y 3 avisos por espera.</li>
+      <li>Se agenda de hoy a 30 días; hora de la Ciudad de México.</li>
+      <li>Los datos de ejemplo llenan la agenda de los próximos 7 días y se renuevan cada día.</li>
+      <li>En el plan gratuito de Render el disco es temporal: los datos vuelven al ejemplo cuando el servicio se duerme.</li>
+    </ul>
+  </main>
+  <footer class="pie">Subproducto 7 · Aportación Backend — Gilberto Rojas Juárez · UTP</footer>
+</body>
+</html>

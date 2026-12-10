@@ -1,0 +1,16 @@
+{
+  "name": "ale-rojas-backend-lista-espera",
+  "version": "1.0.0",
+  "description": "Subproducto 7 · Aportación Backend: API de la lista de espera — Ale Rojas · Salón y Spa",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "express": "^4.21.2",
+    "web-push": "^3.6.7"
+  }
+}

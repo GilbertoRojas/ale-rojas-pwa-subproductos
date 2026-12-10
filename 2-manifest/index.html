@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es-MX" style="--acento:#8a6bb5">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ale Rojas · Catálogo de servicios</title>
+  <meta name="description" content="Catálogo de servicios, precios y horario del salón Ale Rojas, instalable como aplicación.">
+  <!-- El manifiesto: lo que convierte esta página en una app instalable -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#8a6bb5">
+  <!-- Respaldo para iPhone/iPad, que no lee todos los campos del manifiesto -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="AR Servicios">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/iconos/favicon-48.png">
+  <link rel="stylesheet" href="/estilo.css">
+  <style>
+    .servicio { display: flex; flex-direction: column; gap: 6px; }
+    .servicio__pie { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+    .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .filtros .chip { cursor: pointer; font-size: .9rem; padding: 6px 14px; border-color: var(--linea); background: #fff; }
+    .filtros .chip[aria-pressed="true"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+    .horario td:first-child { font-weight: 500; }
+    .horario tr.hoy td { background: var(--lila-suave); }
+    .swatch { display: inline-block; width: 18px; height: 18px; border-radius: 5px; border: 1px solid var(--linea); vertical-align: -4px; margin-right: 6px; }
+    .iconos { display: flex; flex-wrap: wrap; gap: 14px; }
+    .icono { text-align: center; font-size: .8rem; color: var(--gris); }
+    .icono img { width: 84px; height: 84px; margin: 0 auto 6px; border: 1px solid var(--linea); background: #fff; }
+    .icono--circulo img { border-radius: 50%; }
+    .icono--squircle img { border-radius: 26%; }
+    .capturas { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; }
+    .capturas figure { margin: 0; flex: none; }
+    .capturas img { height: 220px; width: auto; border-radius: 10px; border: 1px solid var(--linea); }
+    .capturas figcaption { font-size: .78rem; color: var(--gris); max-width: 220px; margin-top: 4px; }
+    .estados { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 16px; }
+    .estados > div { background: var(--arena); border-radius: 12px; padding: 10px 12px; }
+    .estados small { display: block; color: var(--gris); font-size: .78rem; }
+    .pasos li { margin-bottom: 6px; }
+    td.miembro code { color: var(--acento); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="banner banner--offline" role="status">Sin conexión · el catálogo sigue disponible</div>
+  <div class="banner banner--info" id="bandaOrigen" role="status"></div>
+
+  <header class="cabecera">
+    <div class="cabecera__fila">
+      <img class="cabecera__logo" src="/iconos/logo-160.png" alt="" width="46" height="46">
+      <div class="cabecera__marca">
+        <strong>Catálogo de servicios</strong>
+        <span>Ale Rojas · Salón y Spa</span>
+      </div>
+      <div class="cabecera__fin">
+        <span class="chip chip--acento ocultar-movil">Subproducto 2 · Manifiesto</span>
+        <button class="boton boton--acento boton--chico oculto" id="botonInstalar" type="button">Instalar app</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="portada">
+      <div class="portada__texto">
+        <span class="chip chip--dorado" id="estadoSalon">Calculando horario…</span>
+        <h1>Nuestros servicios, en una app que se instala</h1>
+        <p>Consulta precios, duración y horario del salón. Esta página tiene un <strong>archivo manifiesto</strong>:
+          por eso tu navegador la puede instalar con su propio ícono, nombre, color y atajos, y abrirla en su propia ventana.</p>
+        <div class="botones">
+          <a class="boton" href="#servicios">Ver servicios</a>
+          <a class="boton boton--borde" href="#manifiesto">Ver el manifiesto</a>
+          <a class="boton boton--borde" href="https://estetica-qogl.onrender.com/reservar" rel="noopener">Agendar cita</a>
+        </div>
+      </div>
+      <div class="tarjeta tarjeta--suave">
+        <h3>Esta app, al instalarse</h3>
+        <ul class="pasos">
+          <li>Se llama <strong>“AR Servicios”</strong> en tu pantalla de inicio (<code>short_name</code>).</li>
+          <li>Abre sin barra de direcciones (<code>display: standalone</code>).</li>
+          <li>Pinta la barra del sistema de lila (<code>theme_color</code>).</li>
+          <li>Ofrece 4 atajos al mantener presionado el ícono (<code>shortcuts</code>).</li>
+        </ul>
+        <p class="muted pequeno" id="textoModo">Ahora la estás viendo en una pestaña del navegador.</p>
+      </div>
+    </section>
+
+    <section class="seccion" id="servicios">
+      <header><h2>Servicios y precios</h2><p>Precios de referencia en pesos mexicanos.</p></header>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoría"></div>
+      <div class="rejilla" id="listaServicios"></div>
+    </section>
+
+    <section class="seccion" id="horario">
+      <header><h2>Horario</h2><p>Hora de la Ciudad de México.</p></header>
+      <div class="tabla-envoltura" style="max-width:520px">
+        <table class="horario"><thead><tr><th>Día</th><th>Abre</th><th>Cierra</th></tr></thead><tbody id="tablaHorario"></tbody></table>
+      </div>
+      <p class="muted pequeno" style="margin-top:10px">WhatsApp del salón: <a href="https://wa.me/522223918341" rel="noopener">222 391 8341</a></p>
+    </section>
+
+    <section class="seccion" id="manifiesto">
+      <header><h2>Evidencia: el manifiesto de esta app</h2><p>Se lee en vivo desde <code>/manifest.webmanifest</code>.</p></header>
+      <div class="tarjeta tarjeta--evidencia">
+        <div class="estados">
+          <div><small>Manifiesto vinculado</small><span class="estado" id="estManifiesto"><i class="punto"></i>Revisando…</span></div>
+          <div><small>Modo de visualización</small><span class="estado" id="estModo"><i class="punto"></i>—</span></div>
+          <div><small>Instalación</small><span class="estado" id="estInstalacion"><i class="punto"></i>—</span></div>
+          <div><small>Service worker</small><span class="estado" id="estSW"><i class="punto"></i>—</span></div>
+        </div>
+
+        <h3>Miembros del manifiesto</h3>
+        <div class="tabla-envoltura">
+          <table><thead><tr><th>Miembro</th><th>Valor en esta app</th><th>Para qué sirve</th></tr></thead><tbody id="tablaManifiesto"></tbody></table>
+        </div>
+
+        <hr class="separador">
+        <h3>Íconos</h3>
+        <p class="muted pequeno">Los <code>maskable</code> se recortan con la forma que use el sistema; abajo se ven recortados en círculo y en “squircle”, como en Android.</p>
+        <div class="iconos" id="iconos"></div>
+
+        <hr class="separador">
+        <h3>Capturas para la ventana de instalación</h3>
+        <div class="capturas" id="capturas"></div>
+
+        <hr class="separador">
+        <h3>Atajos (<code>shortcuts</code>)</h3>
+        <div class="botones" id="atajos"></div>
+
+        <hr class="separador">
+        <details>
+          <summary><strong>Ver el archivo completo</strong></summary>
+          <pre class="codigo" id="jsonManifiesto"></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="seccion" id="instalar">
+      <header><h2>Cómo instalarla</h2></header>
+      <div class="rejilla">
+        <div class="tarjeta"><h3>Computadora</h3><p class="pequeno">En Chrome o Edge, usa el botón <strong>Instalar app</strong> de arriba o el ícono de instalar en la barra de direcciones.</p></div>
+        <div class="tarjeta"><h3>Android</h3><p class="pequeno">Chrome muestra “Instalar app” en el menú ⋮. Con las capturas del manifiesto aparece una ventana de instalación con vista previa.</p></div>
+        <div class="tarjeta"><h3>iPhone</h3><p class="pequeno">En Safari: botón Compartir → <strong>Agregar a inicio</strong>. iOS usa el <code>apple-touch-icon</code> y el título del <code>&lt;head&gt;</code>.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    Subproducto 2 · Archivo manifiesto — Aplicaciones Web Progresivas · Gilberto Rojas Juárez · UTP<br>
+    App principal: <a href="https://estetica-qogl.onrender.com" rel="noopener">estetica-qogl.onrender.com</a> ·
+    Material de clase: <a href="https://web.dev/learn/pwa/welcome?hl=es-419" rel="noopener">web.dev/learn/pwa</a>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+# ------------------------------------------------------------------
+# Blueprint de Render: una aplicación por subproducto.
+#   · Subproductos 2, 3 y 4 → sitios estáticos (gratis, no se duermen)
+#   · Subproductos 6 y 7    → servicios Node.js (plan gratuito)
+# ------------------------------------------------------------------
+services:
+  - type: web
+    name: ale-rojas-manifest
+    runtime: static
+    rootDir: 2-manifest
+    buildCommand: echo "Sitio estático, no requiere compilación"
+    staticPublishPath: .
+    headers:
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+      - path: /manifest.webmanifest
+        name: Content-Type
+        value: application/manifest+json
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+
+  - type: web
+    name: ale-rojas-service-worker
+    runtime: static
+    rootDir: 3-service-worker
+    buildCommand: echo "Sitio estático, no requiere compilación"
+    staticPublishPath: .
+    headers:
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+      - path: /manifest.webmanifest
+        name: Content-Type
+        value: application/manifest+json
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+
+  - type: web
+    name: ale-rojas-cache
+    runtime: static
+    rootDir: 4-cache
+    buildCommand: echo "Sitio estático, no requiere compilación"
+    staticPublishPath: .
+    headers:
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+      - path: /datos/*
+        name: Cache-Control
+        value: no-cache
+      - path: /manifest.webmanifest
+        name: Content-Type
+        value: application/manifest+json
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+
+  - type: web
+    name: ale-rojas-notificaciones
+    runtime: node
+    plan: free
+    rootDir: 6-notificaciones
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Render genera este valor una sola vez; de él salen las llaves VAPID.
+      - key: VAPID_SEMILLA
+        generateValue: true
+
+  - type: web
+    name: ale-rojas-lista-espera
+    runtime: node
+    plan: free
+    rootDir: 7-backend
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VAPID_SEMILLA
+        generateValue: true

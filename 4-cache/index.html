@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es-MX" style="--acento:#2f7d5d">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ale Rojas · Precios y galería</title>
+  <meta name="description" content="Precios y galería de diseños del salón Ale Rojas, guardados en el equipo con la API Cache para verlos sin conexión.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#2f7d5d">
+  <link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/iconos/favicon-48.png">
+  <link rel="stylesheet" href="/estilo.css">
+  <style>
+    .galeria { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+    .galeria figure { margin: 0; background: #fff; border: 1px solid var(--linea); border-radius: var(--radio); overflow: hidden; }
+    .galeria img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--arena); }
+    .galeria figcaption { padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .9rem; }
+    .metodos { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+    .metodo { display: flex; flex-direction: column; gap: 6px; }
+    .metodo h3 { font-family: var(--mono); font-size: 1rem; color: var(--acento); margin: 0; }
+    .metodo p { font-size: .88rem; color: var(--gris); margin: 0; }
+    .metodo pre.codigo { margin: 4px 0; max-height: 170px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .metodo .salida { font-family: var(--mono); font-size: .78rem; background: var(--arena); border-radius: 8px; padding: 8px 10px; min-height: 34px; white-space: pre-wrap; word-break: break-word; }
+    .metodo .salida img { max-height: 90px; margin-top: 6px; border-radius: 6px; }
+    .metodo .boton { align-self: flex-start; margin-top: auto; }
+    .barra { height: 10px; background: var(--arena); border-radius: 999px; overflow: hidden; margin: 6px 0; }
+    .barra span { display: block; height: 100%; background: var(--acento); width: 0; }
+    .estrategias { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .vista-previa { max-height: 220px; overflow: auto; }
+    .vista-previa img { max-height: 200px; }
+    td .botones { flex-wrap: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="banner banner--offline" role="status">Sin conexión · precios y galería salen de la caché</div>
+
+  <header class="cabecera">
+    <div class="cabecera__fila">
+      <img class="cabecera__logo" src="/iconos/logo-160.png" alt="" width="46" height="46">
+      <div class="cabecera__marca">
+        <strong>Precios y galería</strong>
+        <span>Ale Rojas · Salón y Spa</span>
+      </div>
+      <div class="cabecera__fin">
+        <span class="chip chip--acento ocultar-movil">Subproducto 4 · API Cache</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="portada">
+      <div class="portada__texto">
+        <h1>Precios y diseños, aunque no tengas señal</h1>
+        <p>La lista de precios y la galería de diseños se guardan en tu equipo con la <strong>API Cache</strong>.
+          Abajo puedes ejecutar cada método de la API y ver qué hay guardado.</p>
+        <div class="botones">
+          <a class="boton" href="#precios">Ver precios</a>
+          <a class="boton boton--borde" href="#laboratorio">Laboratorio de la API Cache</a>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <h3>Espacio usado en este equipo</h3>
+        <div class="barra"><span id="barraEspacio"></span></div>
+        <p class="pequeno muted" id="textoEspacio">Calculando…</p>
+        <div class="botones">
+          <button class="boton boton--borde boton--chico" type="button" id="botonPersistir">Pedir almacenamiento persistente</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="precios">
+      <header><h2>Lista de precios</h2><span class="chip" id="fuentePrecios">—</span><p id="fechaPrecios" class="pequeno"></p></header>
+      <div class="tabla-envoltura"><table><thead><tr><th>Servicio</th><th>Categoría</th><th>Duración</th><th>Precio</th></tr></thead><tbody id="tablaPrecios"></tbody></table></div>
+    </section>
+
+    <section class="seccion" id="galeria">
+      <header>
+        <h2>Galería de diseños</h2>
+        <button class="boton boton--acento boton--chico" type="button" id="botonGuardarGaleria">Guardar galería para ver sin conexión</button>
+      </header>
+      <div class="galeria" id="listaGaleria"></div>
+    </section>
+
+    <section class="seccion">
+      <header><h2>Estrategias del service worker</h2><p>Cada tipo de archivo usa una caché y una estrategia distinta.</p></header>
+      <div class="estrategias">
+        <div class="tarjeta"><span class="chip chip--borde">ar-precios-shell-v1</span><h3>Precarga (cache first)</h3><p class="pequeno">HTML, CSS, JS e íconos se guardan en <code>install</code> con <code>cache.addAll()</code> y se sirven desde la caché.</p></div>
+        <div class="tarjeta"><span class="chip chip--borde">ar-precios-datos</span><h3>Red primero</h3><p class="pequeno"><code>precios.json</code> se pide a la red y se guarda con <code>cache.put()</code>; sin conexión responde <code>cache.match()</code>.</p></div>
+        <div class="tarjeta"><span class="chip chip--borde">ar-precios-galeria</span><h3>Stale-while-revalidate</h3><p class="pequeno">Las imágenes salen al instante de la caché y en segundo plano se actualizan desde la red.</p></div>
+      </div>
+    </section>
+
+    <section class="seccion" id="laboratorio">
+      <header><h2>Evidencia: laboratorio de la API Cache</h2><p>Cada botón ejecuta el código que se muestra, en este navegador.</p></header>
+      <div class="metodos" id="metodos"></div>
+    </section>
+
+    <section class="seccion" id="explorador">
+      <header>
+        <h2>Explorador de cachés</h2>
+        <select id="selectorCache" style="width:auto;min-width:220px"></select>
+        <button class="boton boton--borde boton--chico" type="button" id="botonRefrescar">Actualizar</button>
+      </header>
+      <div class="tabla-envoltura"><table><thead><tr><th>Petición guardada</th><th>Tipo</th><th>Tamaño</th><th>Guardada</th><th></th></tr></thead><tbody id="tablaEntradas"></tbody></table></div>
+      <div class="tarjeta oculto" id="vistaPrevia" style="margin-top:12px"><h3 id="vistaTitulo"></h3><div class="vista-previa" id="vistaContenido"></div></div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    Subproducto 4 · API Cache — Aplicaciones Web Progresivas · Gilberto Rojas Juárez · UTP<br>
+    App principal: <a href="https://estetica-qogl.onrender.com" rel="noopener">estetica-qogl.onrender.com</a> ·
+    Material de clase: <a href="https://web.dev/learn/pwa/welcome?hl=es-419" rel="noopener">web.dev/learn/pwa</a>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+{
+  "id": "/",
+  "name": "Ale Rojas · Catálogo de servicios",
+  "short_name": "AR Servicios",
+  "description": "Catálogo de servicios, precios y horario del salón Ale Rojas, instalable como aplicación. Subproducto 2: archivo manifiesto.",
+  "lang": "es-MX",
+  "dir": "ltr",
+  "start_url": "/?origen=app-instalada",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#faf8fb",
+  "theme_color": "#8a6bb5",
+  "categories": ["beauty", "lifestyle", "shopping"],
+  "prefer_related_applications": false,
+  "launch_handler": { "client_mode": ["navigate-existing", "auto"] },
+  "icons": [
+    { "src": "/iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/iconos/icono-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    {
+      "src": "/capturas/inicio-movil.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Inicio del catálogo con el estado del salón"
+    },
+    {
+      "src": "/capturas/servicios-movil.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Servicios con precio y duración, filtrados por categoría"
+    },
+    {
+      "src": "/capturas/escritorio.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Vista de escritorio con el manifiesto explicado"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Servicios de uñas",
+      "short_name": "Uñas",
+      "description": "Manicura y pedicura",
+      "url": "/?categoria=U%C3%B1as&origen=atajo#servicios",
+      "icons": [{ "src": "/iconos/icono-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Servicios de cabello",
+      "short_name": "Cabello",
+      "description": "Corte, tinte y tratamiento",
+      "url": "/?categoria=Cabello&origen=atajo#servicios",
+      "icons": [{ "src": "/iconos/icono-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Servicios faciales",
+      "short_name": "Facial",
+      "description": "Limpieza, maquillaje, cejas y depilación",
+      "url": "/?categoria=Facial&origen=atajo#servicios",
+      "icons": [{ "src": "/iconos/icono-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Horario del salón",
+      "short_name": "Horario",
+      "description": "Días y horas de atención",
+      "url": "/?origen=atajo#horario",
+      "icons": [{ "src": "/iconos/icono-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

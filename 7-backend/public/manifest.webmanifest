@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "Ale Rojas · Lista de espera",
+  "short_name": "AR Espera",
+  "description": "Agenda en el salón Ale Rojas y, si el día está lleno, anótate para que te avisemos cuando se libere un lugar. Subproducto 7: backend de la aportación.",
+  "lang": "es-MX",
+  "start_url": "/?origen=app-instalada#agendar",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf8fb",
+  "theme_color": "#17151a",
+  "categories": ["beauty", "lifestyle", "business"],
+  "icons": [
+    { "src": "/iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Mis avisos", "url": "/?origen=atajo#mis-avisos", "icons": [{ "src": "/iconos/icono-192.png", "sizes": "192x192" }] },
+    { "name": "Panel del salón", "url": "/?origen=atajo#panel", "icons": [{ "src": "/iconos/icono-192.png", "sizes": "192x192" }] }
+  ]
+}
