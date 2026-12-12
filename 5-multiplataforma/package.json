@@ -1,0 +1,28 @@
+{
+  "name": "ale-rojas-multiplataforma",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Subproducto 5 (Unidad I): aplicación multiplataforma con Ionic y Capacitor. Un solo código para web, Android, iOS y escritorio.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "android": "vite build && npx cap sync android && npx cap open android",
+    "ios": "vite build && npx cap sync ios && npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.6.11",
+    "@capacitor/device": "^7.0.5",
+    "@capacitor/haptics": "^7.0.5",
+    "@capacitor/preferences": "^7.0.4",
+    "@capacitor/share": "^7.0.4",
+    "@ionic/core": "^8.8.21"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/cli": "^7.6.11",
+    "@capacitor/ios": "^7.6.11",
+    "vite": "^6.4.6"
+  }
+}

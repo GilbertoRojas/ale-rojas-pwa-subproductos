@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AR Mi cita</string>
+    <string name="title_activity_main">AR Mi cita</string>
+    <string name="package_name">com.alerojas.micita</string>
+    <string name="custom_url_scheme">com.alerojas.micita</string>
+</resources>

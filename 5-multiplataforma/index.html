@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#8a6bb5" />
+  <meta name="description" content="Ale Rojas · Mi cita: una sola base de código con Ionic y Capacitor que funciona en web, Android, iPhone y escritorio. Subproducto 5 de la Unidad I." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="AR Mi cita" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/iconos/favicon-48.png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png" />
+  <title>Ale Rojas · Mi cita (multiplataforma)</title>
+</head>
+<body>
+  <ion-app>
+    <ion-split-pane when="lg" content-id="principal">
+      <!-- Menú lateral: sólo aparece en pantallas anchas (computadora) -->
+      <ion-menu content-id="principal" type="overlay" id="menu">
+        <ion-header>
+          <ion-toolbar color="primary">
+            <ion-title>Ale Rojas</ion-title>
+          </ion-toolbar>
+        </ion-header>
+        <ion-content>
+          <ion-list lines="none" id="menu-lista">
+            <ion-item button detail="false" data-tab="servicios"><ion-icon slot="start" name="sparkles-outline"></ion-icon><ion-label>Servicios</ion-label></ion-item>
+            <ion-item button detail="false" data-tab="reservar"><ion-icon slot="start" name="calendar-outline"></ion-icon><ion-label>Reservar</ion-label></ion-item>
+            <ion-item button detail="false" data-tab="citas"><ion-icon slot="start" name="list-outline"></ion-icon><ion-label>Mis citas</ion-label></ion-item>
+            <ion-item button detail="false" data-tab="plataforma"><ion-icon slot="start" name="phone-portrait-outline"></ion-icon><ion-label>Plataforma</ion-label></ion-item>
+          </ion-list>
+          <p class="menu-nota">Un solo código para web, Android, iPhone y escritorio.</p>
+        </ion-content>
+      </ion-menu>
+
+      <div class="ion-page" id="principal">
+        <ion-tabs id="pestanas">
+          <!-- ===================== SERVICIOS ===================== -->
+          <ion-tab tab="servicios">
+            <div class="ion-page">
+              <ion-header>
+                <ion-toolbar color="primary">
+                  <ion-title>Servicios</ion-title>
+                  <ion-chip slot="end" class="chip-plataforma" color="light"></ion-chip>
+                </ion-toolbar>
+                <ion-toolbar>
+                  <ion-searchbar id="buscar" placeholder="Buscar servicio" inputmode="search"></ion-searchbar>
+                </ion-toolbar>
+                <ion-toolbar>
+                  <ion-segment id="categorias" value="Todas" scrollable="true">
+                    <ion-segment-button value="Todas"><ion-label>Todas</ion-label></ion-segment-button>
+                    <ion-segment-button value="Uñas"><ion-label>Uñas</ion-label></ion-segment-button>
+                    <ion-segment-button value="Facial"><ion-label>Facial</ion-label></ion-segment-button>
+                    <ion-segment-button value="Cabello"><ion-label>Cabello</ion-label></ion-segment-button>
+                    <ion-segment-button value="Arte"><ion-label>Arte</ion-label></ion-segment-button>
+                  </ion-segment>
+                </ion-toolbar>
+              </ion-header>
+              <ion-content class="contenido">
+                <div class="ancho">
+                  <ion-card class="tarjeta-estado">
+                    <ion-card-content>
+                      <strong id="estado-salon">Revisando horario…</strong>
+                      <p>Toca un servicio para reservarlo.</p>
+                    </ion-card-content>
+                  </ion-card>
+                  <ion-list id="lista-servicios" inset="true"></ion-list>
+                </div>
+              </ion-content>
+            </div>
+          </ion-tab>
+
+          <!-- ===================== RESERVAR ===================== -->
+          <ion-tab tab="reservar">
+            <div class="ion-page">
+              <ion-header>
+                <ion-toolbar color="primary">
+                  <ion-title>Reservar</ion-title>
+                  <ion-chip slot="end" class="chip-plataforma" color="light"></ion-chip>
+                </ion-toolbar>
+              </ion-header>
+              <ion-content class="contenido">
+                <div class="ancho">
+                  <ion-list inset="true">
+                    <ion-item>
+                      <ion-select id="servicio" label="Servicio" label-placement="stacked" interface="action-sheet" placeholder="Elige un servicio"></ion-select>
+                    </ion-item>
+                    <ion-item>
+                      <ion-input id="nombre" label="Tu nombre" label-placement="stacked" placeholder="Ej. Ana López" autocomplete="name" maxlength="60"></ion-input>
+                    </ion-item>
+                    <ion-item>
+                      <ion-input id="telefono" label="Teléfono" label-placement="stacked" type="tel" inputmode="tel" placeholder="10 dígitos" autocomplete="tel" maxlength="10"></ion-input>
+                    </ion-item>
+                  </ion-list>
+                  <ion-list-header><ion-label>Día</ion-label></ion-list-header>
+                  <ion-datetime id="fecha" presentation="date" locale="es-MX" first-day-of-week="1" class="calendario"></ion-datetime>
+                  <ion-list-header><ion-label>Hora</ion-label></ion-list-header>
+                  <div id="horas" class="horas"></div>
+                  <ion-note id="nota-horas" class="nota"></ion-note>
+                  <div class="ion-padding">
+                    <ion-button id="confirmar" expand="block" disabled="true">
+                      <ion-icon slot="start" name="checkmark-circle-outline"></ion-icon>Confirmar cita
+                    </ion-button>
+                    <p class="nota">Esta app es una demostración: la cita se guarda en este dispositivo con
+                      Capacitor Preferences. Para agendar de verdad usa la
+                      <a href="https://estetica-qogl.onrender.com/reservar" target="_blank" rel="noopener">app principal del salón</a>.</p>
+                  </div>
+                </div>
+              </ion-content>
+            </div>
+          </ion-tab>
+
+          <!-- ===================== MIS CITAS ===================== -->
+          <ion-tab tab="citas">
+            <div class="ion-page">
+              <ion-header>
+                <ion-toolbar color="primary">
+                  <ion-title>Mis citas</ion-title>
+                  <ion-chip slot="end" class="chip-plataforma" color="light"></ion-chip>
+                </ion-toolbar>
+              </ion-header>
+              <ion-content class="contenido">
+                <div class="ancho">
+                  <ion-list id="lista-citas" inset="true"></ion-list>
+                  <p class="nota ion-padding-horizontal" id="ayuda-citas">Desliza una cita a la izquierda para cancelarla.</p>
+                </div>
+              </ion-content>
+            </div>
+          </ion-tab>
+
+          <!-- ===================== PLATAFORMA ===================== -->
+          <ion-tab tab="plataforma">
+            <div class="ion-page">
+              <ion-header>
+                <ion-toolbar color="primary">
+                  <ion-title>Plataforma</ion-title>
+                  <ion-chip slot="end" class="chip-plataforma" color="light"></ion-chip>
+                </ion-toolbar>
+              </ion-header>
+              <ion-content class="contenido">
+                <div class="ancho">
+                  <ion-card>
+                    <ion-card-header>
+                      <ion-card-subtitle>Este mismo código se está ejecutando en</ion-card-subtitle>
+                      <ion-card-title id="plataforma-titulo">…</ion-card-title>
+                    </ion-card-header>
+                    <ion-list id="datos-plataforma" lines="full"></ion-list>
+                  </ion-card>
+
+                  <ion-card>
+                    <ion-card-header>
+                      <ion-card-subtitle>Diseño de la interfaz</ion-card-subtitle>
+                      <ion-card-title>Ver como</ion-card-title>
+                    </ion-card-header>
+                    <ion-card-content>
+                      <p>Ionic elige solo el estilo de cada sistema: Material Design en Android y
+                        computadora, y Cupertino en iPhone. Aquí puedes forzar uno para compararlos.</p>
+                      <ion-segment id="modo" value="auto">
+                        <ion-segment-button value="auto"><ion-label>Automático</ion-label></ion-segment-button>
+                        <ion-segment-button value="md"><ion-label>Android</ion-label></ion-segment-button>
+                        <ion-segment-button value="ios"><ion-label>iPhone</ion-label></ion-segment-button>
+                      </ion-segment>
+                    </ion-card-content>
+                  </ion-card>
+
+                  <ion-card>
+                    <ion-card-header>
+                      <ion-card-subtitle>Capacitor: la misma llamada en todos los sistemas</ion-card-subtitle>
+                      <ion-card-title>Funciones del dispositivo</ion-card-title>
+                    </ion-card-header>
+                    <ion-card-content>
+                      <div class="botones">
+                        <ion-button id="btn-compartir" fill="outline"><ion-icon slot="start" name="share-social-outline"></ion-icon>Compartir</ion-button>
+                        <ion-button id="btn-vibrar" fill="outline"><ion-icon slot="start" name="pulse-outline"></ion-icon>Vibrar</ion-button>
+                        <ion-button id="btn-bateria" fill="outline"><ion-icon slot="start" name="battery-half-outline"></ion-icon>Batería</ion-button>
+                        <ion-button id="btn-instalar" fill="solid" class="oculto"><ion-icon slot="start" name="download-outline"></ion-icon>Instalar</ion-button>
+                      </div>
+                      <p class="nota" id="resultado-funcion"></p>
+                    </ion-card-content>
+                  </ion-card>
+
+                  <ion-card>
+                    <ion-card-header>
+                      <ion-card-subtitle>Un código base → varias plataformas</ion-card-subtitle>
+                      <ion-card-title>Dónde se puede usar</ion-card-title>
+                    </ion-card-header>
+                    <ion-list id="destinos" lines="full"></ion-list>
+                  </ion-card>
+                </div>
+              </ion-content>
+            </div>
+          </ion-tab>
+
+          <ion-tab-bar slot="bottom" id="barra">
+            <ion-tab-button tab="servicios"><ion-icon name="sparkles-outline"></ion-icon><ion-label>Servicios</ion-label></ion-tab-button>
+            <ion-tab-button tab="reservar"><ion-icon name="calendar-outline"></ion-icon><ion-label>Reservar</ion-label></ion-tab-button>
+            <ion-tab-button tab="citas"><ion-icon name="list-outline"></ion-icon><ion-label>Mis citas</ion-label><ion-badge id="badge-citas" color="danger" class="oculto"></ion-badge></ion-tab-button>
+            <ion-tab-button tab="plataforma"><ion-icon name="phone-portrait-outline"></ion-icon><ion-label>Plataforma</ion-label></ion-tab-button>
+          </ion-tab-bar>
+        </ion-tabs>
+      </div>
+    </ion-split-pane>
+  </ion-app>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

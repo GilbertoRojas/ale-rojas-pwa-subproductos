@@ -2,6 +2,8 @@
 # Blueprint de Render: una aplicación por subproducto.
 #   · Subproductos 2, 3 y 4 → sitios estáticos (gratis, no se duermen)
 #   · Subproductos 6 y 7    → servicios Node.js (plan gratuito)
+#   · Unidad I, Subproducto 5 → app multiplataforma (Ionic + Capacitor),
+#     sitio estático que se compila con Vite
 # ------------------------------------------------------------------
 services:
   - type: web
@@ -84,3 +86,26 @@ services:
         value: "22"
       - key: VAPID_SEMILLA
         generateValue: true
+
+  - type: web
+    name: ale-rojas-multiplataforma
+    runtime: static
+    rootDir: 5-multiplataforma
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+    headers:
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+      - path: /manifest.webmanifest
+        name: Content-Type
+        value: application/manifest+json
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff

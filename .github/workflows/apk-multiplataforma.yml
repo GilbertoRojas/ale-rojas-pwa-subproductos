@@ -1,0 +1,65 @@
+# Compila la versión Android de la app multiplataforma (5-multiplataforma)
+# con el mismo código que se publica en la web, y la deja descargable
+# en la sección Releases del repositorio.
+name: APK Android · app multiplataforma
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "5-multiplataforma/**"
+      - ".github/workflows/apk-multiplataforma.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 5-multiplataforma
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: 5-multiplataforma/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Compilar la parte web (Vite)
+        run: |
+          npm ci
+          npm run build
+
+      - name: Copiar la web al proyecto Android (Capacitor)
+        run: npx cap sync android
+
+      - name: Compilar el APK (Gradle)
+        working-directory: 5-multiplataforma/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../ale-rojas-mi-cita.apk
+
+      - name: Publicar el APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-multiplataforma
+          name: "AR Mi cita · APK Android"
+          body: |
+            Versión Android de **Ale Rojas · Mi cita**, generada con Capacitor a partir del mismo
+            código que la versión web (https://ale-rojas-multiplataforma.onrender.com).
+            Subproducto 5 de la Unidad I: aplicación multiplataforma.
+
+            Para instalarla, descarga `ale-rojas-mi-cita.apk` en el celular y permite
+            “Instalar apps de origen desconocido” cuando Android lo pida.
+          files: 5-multiplataforma/ale-rojas-mi-cita.apk
+          make_latest: true

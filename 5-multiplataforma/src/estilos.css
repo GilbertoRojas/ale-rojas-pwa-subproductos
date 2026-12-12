@@ -1,0 +1,30 @@
+/* Colores del salón aplicados a Ionic (los usan todos los componentes, en cualquier plataforma) */
+:root {
+  --ion-color-primary: #8a6bb5;
+  --ion-color-primary-rgb: 138, 107, 181;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #795e9f;
+  --ion-color-primary-tint: #967abc;
+  --ion-background-color: #faf8fb;
+}
+.ancho { max-width: 760px; margin: 0 auto; padding-bottom: 24px; }
+.tarjeta-estado { background: #f1ebf8; box-shadow: none; }
+.tarjeta-estado p { margin: 4px 0 0; }
+.precio { font-size: 1rem; font-weight: 600; color: var(--ion-color-primary); }
+.detalle { font-size: .8rem; }
+.calendario { margin: 0 auto 8px; border-radius: 12px; --background: #fff; }
+.horas { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 12px; }
+.nota { display: block; padding: 8px 16px; font-size: .85rem; color: #6b6472; line-height: 1.4; }
+.botones { display: flex; flex-wrap: wrap; gap: 6px; }
+.oculto { display: none !important; }
+.menu-nota { padding: 0 16px; font-size: .85rem; color: #6b6472; }
+#menu-lista ion-item.activo { --background: #f1ebf8; --color: var(--ion-color-primary); font-weight: 600; }
+.chip-plataforma { font-size: .75rem; height: 26px; margin-inline-end: 10px; }
+/* En computadora el menú lateral reemplaza la barra de pestañas */
+@media (min-width: 992px) {
+  #barra { display: none; }
+}
+@media (max-width: 380px) {
+  .chip-plataforma { display: none; }
+}

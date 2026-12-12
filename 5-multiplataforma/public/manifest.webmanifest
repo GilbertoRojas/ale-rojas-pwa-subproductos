@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "Ale Rojas · Mi cita (multiplataforma)",
+  "short_name": "AR Mi cita",
+  "description": "Reserva en Ale Rojas · Salón y Spa desde web, Android, iPhone o computadora. Un solo código con Ionic y Capacitor. Subproducto 5 de la Unidad I.",
+  "lang": "es-MX",
+  "start_url": "/?origen=app-instalada",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf8fb",
+  "theme_color": "#8a6bb5",
+  "categories": ["beauty", "lifestyle"],
+  "icons": [
+    { "src": "/iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/iconos/icono-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Reservar", "url": "/#reservar", "icons": [{ "src": "/iconos/icono-192.png", "sizes": "192x192" }] },
+    { "name": "Mis citas", "url": "/#citas", "icons": [{ "src": "/iconos/icono-192.png", "sizes": "192x192" }] }
+  ]
+}

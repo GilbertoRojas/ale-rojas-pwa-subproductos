@@ -1,0 +1,7 @@
+{
+  "appId": "com.alerojas.micita",
+  "appName": "AR Mi cita",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#8a6bb5" },
+  "ios": { "backgroundColor": "#8a6bb5", "contentInset": "automatic" }
+}
