@@ -1,0 +1,27 @@
+<%- include('parciales/cabecera') %>
+<h1>Consultar mi cita</h1>
+<form class="caja" method="post" action="/mi-cita">
+  <input type="hidden" name="_csrf" value="<%= csrf %>" />
+  <div class="dos-columnas">
+    <label>Folio<input name="folio" value="<%= folio %>" required placeholder="AR-XXXX" maxlength="8" autocomplete="off" /></label>
+    <label>Teléfono con que reservaste<input name="telefono" value="<%= locals.telefono || '' %>" required inputmode="tel" pattern="\d{10}" maxlength="10" /></label>
+  </div>
+  <button class="boton primario">Buscar</button>
+  <% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+</form>
+<% if (cita) { %>
+  <section class="caja">
+    <h2><%= cita.servicio.nombre %> <span class="estado <%= cita.estado %>"><%= cita.estado %></span></h2>
+    <p><%= S.fechaLarga(cita.fecha) %>, de <%= cita.hora %> a <%= cita.fin %> · <%= S.dinero(cita.servicio.precio) %></p>
+    <p>A nombre de <%= cita.nombre %>.</p>
+    <% if (cita.estado === 'pendiente') { %>
+      <form method="post" action="/mi-cita/cancelar" data-confirmar="¿Seguro que quieres cancelar tu cita?">
+        <input type="hidden" name="_csrf" value="<%= csrf %>" />
+        <input type="hidden" name="folio" value="<%= cita.folio %>" />
+        <input type="hidden" name="telefono" value="<%= cita.telefono %>" />
+        <button class="boton peligro">Cancelar mi cita</button>
+      </form>
+    <% } %>
+  </section>
+<% } %>
+<%- include('parciales/pie') %>

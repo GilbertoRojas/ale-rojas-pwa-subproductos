@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Agenda web de Ale Rojas · Salón y Spa: servicios, precios y citas en línea." />
+  <meta name="theme-color" content="#8a6bb5" />
+  <title><%= titulo %> · Ale Rojas</title>
+  <link rel="icon" href="/iconos/favicon-48.png" />
+  <link rel="stylesheet" href="/estilo.css" />
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <a class="marca" href="/">
+      <img src="/iconos/logo-160.png" alt="" width="44" height="44" />
+      <span><strong>Ale Rojas</strong> Salón y Spa</span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="/" class="<%= ruta === '/' ? 'activo' : '' %>">Inicio</a>
+      <a href="/servicios" class="<%= ruta === '/servicios' ? 'activo' : '' %>">Servicios</a>
+      <a href="/reservar" class="<%= ruta === '/reservar' ? 'activo' : '' %>">Reservar</a>
+      <a href="/mi-cita" class="<%= ruta === '/mi-cita' ? 'activo' : '' %>">Mi cita</a>
+      <a href="/panel" class="panel-link <%= ruta.startsWith('/panel') ? 'activo' : '' %>">Panel</a>
+    </nav>
+  </header>
+  <div class="franja <%= estado.abierto ? 'abierto' : '' %>"><%= estado.texto %> · Tel. <%= salon.telefono %></div>
+  <main class="contenedor">
+    <% if (aviso) { %><p class="aviso" role="status"><%= aviso %></p><% } %>

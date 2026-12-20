@@ -1,0 +1,26 @@
+<%- include('parciales/cabecera') %>
+<h1>Servicios y precios</h1>
+<form class="filtros" method="get" action="/servicios" role="search">
+  <input type="search" name="q" value="<%= q %>" placeholder="Buscar servicio" aria-label="Buscar servicio" />
+  <select name="categoria" aria-label="Categoría" data-auto-enviar>
+    <option value="">Todas las categorías</option>
+    <% S.CATEGORIAS.forEach((c) => { %><option <%= c === categoria ? 'selected' : '' %>><%= c %></option><% }) %>
+  </select>
+  <button class="boton">Filtrar</button>
+</form>
+<% if (!lista.length) { %>
+  <p class="vacio">No hay servicios con ese nombre. <a href="/servicios">Ver todos</a></p>
+<% } %>
+<div class="tarjetas">
+  <% lista.forEach((s) => { %>
+    <article class="tarjeta">
+      <h3><%= s.nombre %></h3>
+      <p><%= s.descripcion %></p>
+      <p class="meta"><%= s.categoria %> · <%= S.duracion(s.minutos) %></p>
+      <div class="fila"><strong class="precio"><%= S.dinero(s.precio) %></strong>
+        <a class="boton chico" href="/reservar?servicio=<%= s.id %>">Reservar</a></div>
+    </article>
+  <% }) %>
+</div>
+<p class="nota">Los filtros los aplica el servidor: la dirección cambia a <code>/servicios?categoria=…</code> y se puede compartir o guardar en favoritos.</p>
+<%- include('parciales/pie') %>

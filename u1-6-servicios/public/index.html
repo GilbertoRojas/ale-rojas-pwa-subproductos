@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#8a6bb5" />
+  <meta name="description" content="Ale Rojas · Servicios conectados: aplicación orientada a servicios con API Gateway y cuatro servicios independientes." />
+  <title>Ale Rojas · Servicios conectados</title>
+  <link rel="icon" href="/iconos/favicon-48.png" />
+  <link rel="stylesheet" href="/estilo.css" />
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <img src="/iconos/logo-160.png" alt="" width="52" height="52" />
+    <div>
+      <h1>Ale Rojas · Servicios conectados</h1>
+      <p>Aplicación orientada a servicios: un API Gateway y cuatro servicios independientes que se hablan por HTTP y JSON.</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= Mapa de la arquitectura ================= -->
+    <section class="bloque">
+      <div class="titulo-bloque">
+        <h2>1. Mapa de servicios en vivo</h2>
+        <p>Se actualiza cada 3 segundos. Detén un servicio y observa que los demás siguen funcionando (vuelve solo en un minuto).</p>
+      </div>
+      <div class="mapa">
+        <div class="nodo cliente"><strong>Navegador</strong><span>Esta página</span></div>
+        <div class="flecha">HTTPS ▶</div>
+        <div class="nodo gateway" id="nodo-gateway"><strong>API Gateway</strong><span>Puerta única · rutas /api/…</span><small id="gw-info"></small></div>
+        <div class="flecha">HTTP ▶</div>
+        <div class="servicios" id="servicios"></div>
+      </div>
+    </section>
+
+    <div class="columnas">
+      <!-- ================= Probar un flujo ================= -->
+      <section class="bloque">
+        <h2>2. Probar una reserva</h2>
+        <p class="nota">Una sola acción del usuario recorre varios servicios: gateway → agenda → catálogo → notificaciones.</p>
+        <form id="form-reserva">
+          <label>Servicio<select name="servicioId" required></select></label>
+          <div class="dos">
+            <label>Día<select name="fecha" required></select></label>
+            <label>Hora<select name="hora" required></select></label>
+          </div>
+          <div class="dos">
+            <label>Clienta<input name="nombre" required minlength="2" maxlength="60" value="Paola Torres" /></label>
+            <label>Teléfono<input name="telefono" required pattern="\d{10}" maxlength="10" value="2221112233" /></label>
+          </div>
+          <button class="boton primario">Reservar</button>
+        </form>
+        <div id="resultado" class="resultado oculto"></div>
+      </section>
+
+      <!-- ================= Traza ================= -->
+      <section class="bloque">
+        <h2>3. Traza de la última operación</h2>
+        <p class="nota">Cada petición lleva un identificador (<code>x-traza</code>) que viaja de servicio en servicio.</p>
+        <div id="traza" class="traza"><p class="vacio">Haz una reserva o marca una cita como atendida.</p></div>
+      </section>
+    </div>
+
+    <!-- ================= Datos de cada servicio ================= -->
+    <section class="bloque">
+      <h2>4. Los datos de cada servicio</h2>
+      <p class="nota">Cada servicio es dueño de sus datos: el tablero los pide a cada uno por separado a través del gateway.</p>
+      <div class="tres">
+        <div>
+          <h3>Agenda <span class="etiqueta">/api/agenda/citas</span></h3>
+          <div id="citas" class="lista"></div>
+        </div>
+        <div>
+          <h3>Lealtad <span class="etiqueta">/api/lealtad/tarjetas</span></h3>
+          <div id="tarjetas" class="lista"></div>
+        </div>
+        <div>
+          <h3>Notificaciones <span class="etiqueta">/api/notificaciones/mensajes</span></h3>
+          <div id="mensajes" class="lista"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Contrato de la API ================= -->
+    <section class="bloque">
+      <h2>5. Contrato de la API</h2>
+      <p class="nota">Las reglas públicas de cada servicio. Mientras el contrato no cambie, cada servicio se puede reescribir, actualizar o escalar por separado.</p>
+      <table class="tabla">
+        <thead><tr><th>Servicio</th><th>Método</th><th>Ruta</th><th>Qué hace</th></tr></thead>
+        <tbody id="contratos"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="pie">
+    Subproducto 6 de la Unidad I · Gilberto Rojas Juárez · UTP ·
+    <a href="https://web.dev/learn/pwa/welcome?hl=es-419" rel="noopener">Material de clase</a> ·
+    <a href="https://estetica-qogl.onrender.com" rel="noopener">App principal del salón</a>
+  </footer>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>

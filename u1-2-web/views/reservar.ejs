@@ -1,0 +1,47 @@
+<%- include('parciales/cabecera') %>
+<h1>Reservar cita</h1>
+<% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+
+<!-- Paso 1: el servidor calcula las horas libres para el servicio y el día elegidos -->
+<form class="caja paso" method="get" action="/reservar">
+  <h2>1. Servicio y día</h2>
+  <div class="dos-columnas">
+    <label>Servicio
+      <select name="servicio" data-auto-enviar>
+        <% S.SERVICIOS.forEach((s) => { %>
+          <option value="<%= s.id %>" <%= s.id === servicioId ? 'selected' : '' %>><%= s.nombre %> · <%= S.dinero(s.precio) %> · <%= S.duracion(s.minutos) %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>Día
+      <input type="date" name="fecha" value="<%= fecha %>" min="<%= hoy %>" max="<%= maximo %>" data-auto-enviar required />
+    </label>
+  </div>
+  <noscript><button class="boton">Ver horarios</button></noscript>
+  <p class="nota"><%= S.fechaLarga(fecha) %>: abrimos de <%= S.HORARIO[new Date(fecha + 'T12:00:00Z').getUTCDay()].join(' a ') %>.</p>
+</form>
+
+<!-- Paso 2: datos de la clienta; el servidor vuelve a validar todo al recibirlo -->
+<form class="caja paso" method="post" action="/reservar">
+  <input type="hidden" name="_csrf" value="<%= csrf %>" />
+  <input type="hidden" name="servicio" value="<%= servicioId %>" />
+  <input type="hidden" name="fecha" value="<%= fecha %>" />
+  <h2>2. Hora</h2>
+  <% if (!horas.length) { %>
+    <p class="vacio">Ya no hay lugares ese día para este servicio. Elige otro día.</p>
+  <% } else { %>
+    <div class="horas" role="radiogroup" aria-label="Hora">
+      <% horas.forEach((h, i) => { %>
+        <label class="hora"><input type="radio" name="hora" value="<%= h %>" <%= i === 0 ? 'required' : '' %> /><span><%= h %></span></label>
+      <% }) %>
+    </div>
+  <% } %>
+  <h2>3. Tus datos</h2>
+  <div class="dos-columnas">
+    <label>Nombre<input name="nombre" value="<%= form.nombre || '' %>" required minlength="2" maxlength="60" autocomplete="name" /></label>
+    <label>Teléfono<input name="telefono" value="<%= form.telefono || '' %>" required inputmode="tel" pattern="\d{10}" maxlength="10" placeholder="10 dígitos" autocomplete="tel" /></label>
+  </div>
+  <label>Notas (opcional)<input name="notas" value="<%= form.notas || '' %>" maxlength="200" placeholder="Ej. traigo foto del corte que quiero" /></label>
+  <button class="boton primario" <%= horas.length ? '' : 'disabled' %>>Confirmar cita</button>
+</form>
+<%- include('parciales/pie') %>

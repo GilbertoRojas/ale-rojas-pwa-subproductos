@@ -1,0 +1,53 @@
+<%- include('parciales/cabecera') %>
+<div class="barra-panel">
+  <h1>Agenda del día</h1>
+  <div class="botones">
+    <a class="boton chico" href="/panel?fecha=<%= anterior %>">◀</a>
+    <form method="get" action="/panel"><input type="date" name="fecha" value="<%= fecha %>" data-auto-enviar aria-label="Fecha" /></form>
+    <a class="boton chico" href="/panel?fecha=<%= siguiente %>">▶</a>
+    <a class="boton chico" href="/panel">Hoy</a>
+    <form method="post" action="/panel/salir"><input type="hidden" name="_csrf" value="<%= csrf %>" /><button class="boton chico">Salir</button></form>
+  </div>
+</div>
+<p class="sub"><%= S.fechaLarga(fecha) %><%= fecha === hoy ? ' (hoy)' : '' %></p>
+<div class="indicadores">
+  <div><strong><%= r.total %></strong><span>citas</span></div>
+  <div><strong><%= r.pendientes %></strong><span>pendientes</span></div>
+  <div><strong><%= r.atendidas %></strong><span>atendidas</span></div>
+  <div><strong><%= S.dinero(r.ingresoAtendidas) %></strong><span>cobrado</span></div>
+  <div><strong><%= S.dinero(r.ingresoEsperado) %></strong><span>esperado del día</span></div>
+</div>
+<div class="panel-columnas">
+  <section>
+    <% if (!citas.length) { %><p class="vacio">No hay citas este día.</p><% } %>
+    <table class="tabla citas">
+      <% if (citas.length) { %><thead><tr><th>Hora</th><th>Clienta</th><th>Servicio</th><th>Estado</th><th>Acciones</th></tr></thead><% } %>
+      <% citas.forEach((c) => { %>
+        <tr class="<%= c.estado %>">
+          <td><strong><%= c.hora %></strong><br /><small>a <%= c.fin %></small></td>
+          <td><%= c.nombre %><br /><small><%= c.telefono %> · <%= c.folio %></small></td>
+          <td><%= c.servicio.nombre %><br /><small><%= S.dinero(c.servicio.precio) %></small></td>
+          <td><span class="estado <%= c.estado %>"><%= c.estado %></span></td>
+          <td class="acciones">
+            <% if (c.estado === 'pendiente') { %>
+              <form method="post" action="/panel/citas/<%= c.id %>/estado"><input type="hidden" name="_csrf" value="<%= csrf %>" /><input type="hidden" name="estado" value="atendida" /><button class="boton chico">Atendida</button></form>
+              <form method="post" action="/panel/citas/<%= c.id %>/estado"><input type="hidden" name="_csrf" value="<%= csrf %>" /><input type="hidden" name="estado" value="no-asistio" /><button class="boton chico">No asistió</button></form>
+              <form method="post" action="/panel/citas/<%= c.id %>/estado" data-confirmar="¿Cancelar esta cita?"><input type="hidden" name="_csrf" value="<%= csrf %>" /><input type="hidden" name="estado" value="cancelada" /><button class="boton chico peligro">Cancelar</button></form>
+            <% } else { %>
+              <form method="post" action="/panel/citas/<%= c.id %>/estado"><input type="hidden" name="_csrf" value="<%= csrf %>" /><input type="hidden" name="estado" value="pendiente" /><button class="boton chico">Deshacer</button></form>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </table>
+  </section>
+  <aside class="caja">
+    <h2>Más pedidos (semana)</h2>
+    <% if (!r.masPedidos.length) { %><p class="nota">Sin datos todavía.</p><% } %>
+    <ol class="ranking">
+      <% r.masPedidos.forEach((m) => { %><li><span><%= m.servicio.nombre %></span><strong><%= m.veces %></strong></li><% }) %>
+    </ol>
+    <p class="nota">Las citas nuevas que hagan las clientas desde <a href="/reservar">/reservar</a> aparecen aquí en cuanto recargas: todos usan el mismo servidor.</p>
+  </aside>
+</div>
+<%- include('parciales/pie') %>

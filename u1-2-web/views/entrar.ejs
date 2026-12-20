@@ -1,0 +1,13 @@
+<%- include('parciales/cabecera') %>
+<form class="caja angosta" method="post" action="/panel/entrar">
+  <h1>Panel de la encargada</h1>
+  <input type="hidden" name="_csrf" value="<%= csrf %>" />
+  <label>Usuario<input name="usuario" required autocomplete="username" /></label>
+  <label>Contraseña<input name="clave" type="password" required autocomplete="current-password" /></label>
+  <button class="boton primario">Entrar</button>
+  <% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+  <% if (CLAVE_DEMO) { %>
+    <p class="nota">Demostración: usuario <strong><%= USUARIO %></strong>, contraseña <strong>ale2026</strong>. En un salón real la contraseña se guarda en una variable de entorno del servidor.</p>
+  <% } %>
+</form>
+<%- include('parciales/pie') %>

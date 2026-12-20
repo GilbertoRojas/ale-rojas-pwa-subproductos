@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#8a6bb5" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Ale Rojas · Mi look: app para el celular con cámara, GPS, llamada, WhatsApp y sensores del teléfono." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="AR Mi look" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/iconos/favicon-48.png" />
+  <link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/estilo.css" />
+  <title>Ale Rojas · Mi look</title>
+</head>
+<body>
+  <!-- Sólo en computadora: invitación a abrir la app en el celular -->
+  <aside class="escritorio" aria-label="Abrir en el celular">
+    <img src="/iconos/icono-192.png" alt="" width="96" height="96" />
+    <h1>Esta app es para el celular</h1>
+    <p>Escanea el código con la cámara de tu teléfono. Usa la cámara, el GPS, la vibración, los sensores de movimiento y los gestos táctiles del celular.</p>
+    <div id="qr" class="qr" role="img" aria-label="Código QR con la dirección de la app"></div>
+    <p class="url" id="url-app"></p>
+    <p class="nota">Aquí al lado puedes probarla en un marco de celular. Algunas funciones (vibrar, agitar, brújula) sólo responden en un teléfono real.</p>
+  </aside>
+
+  <div class="telefono">
+    <header class="barra-sup">
+      <img src="/iconos/logo-160.png" alt="" width="34" height="34" />
+      <div><strong id="titulo">Inicio</strong><span>Ale Rojas · Salón y Spa</span></div>
+    </header>
+
+    <main id="pantallas" class="pantallas">
+      <!-- ============ INICIO ============ -->
+      <section class="pantalla" id="p-inicio" data-titulo="Inicio">
+        <div class="estado" id="estado"></div>
+        <div class="accesos">
+          <a class="acceso" id="btn-llamar" href="tel:2223918341"><span class="ico">📞</span>Llamar</a>
+          <a class="acceso" id="btn-whatsapp" target="_blank" rel="noopener"><span class="ico">💬</span>WhatsApp</a>
+          <button class="acceso" data-ir="llegar"><span class="ico">📍</span>Cómo llegar</button>
+          <a class="acceso" href="https://estetica-qogl.onrender.com/reservar" target="_blank" rel="noopener"><span class="ico">📅</span>Reservar</a>
+        </div>
+        <h2>Servicios <small>desliza →</small></h2>
+        <div class="carrusel" id="carrusel"></div>
+        <p class="pista">Mantén presionado un servicio para compartirlo. Desliza la pantalla a la izquierda o derecha para cambiar de sección.</p>
+      </section>
+
+      <!-- ============ MI LOOK (cámara) ============ -->
+      <section class="pantalla" id="p-look" data-titulo="Mi look">
+        <p class="intro">Toma foto del peinado, color o diseño de uñas que quieres y enséñasela a tu estilista.</p>
+        <div class="camara oculto" id="camara">
+          <video id="video" playsinline muted></video>
+          <div class="controles-camara">
+            <button id="btn-girar" class="redondo" aria-label="Cambiar de cámara">⟲</button>
+            <button id="btn-disparar" class="disparador" aria-label="Tomar foto"></button>
+            <button id="btn-cerrar-camara" class="redondo" aria-label="Cerrar cámara">✕</button>
+          </div>
+        </div>
+        <div class="botones-look">
+          <button id="btn-camara" class="boton primario">📷 Abrir cámara</button>
+          <label class="boton">🖼 Elegir de la galería<input type="file" id="archivo" accept="image/*" capture="environment" hidden /></label>
+        </div>
+        <p class="nota" id="nota-camara"></p>
+        <h2>Mis looks <small id="conteo-looks"></small></h2>
+        <div class="galeria" id="galeria"></div>
+        <p class="pista">Toca una foto para compartirla. Mantenla presionada para borrarla. Las fotos se quedan sólo en este teléfono.</p>
+      </section>
+
+      <!-- ============ CÓMO LLEGAR (GPS) ============ -->
+      <section class="pantalla" id="p-llegar" data-titulo="Cómo llegar">
+        <div class="brujula" id="brujula" aria-hidden="true"><div class="aguja" id="aguja"></div><span>N</span></div>
+        <p class="intro">El GPS del teléfono ubica dónde estás para trazar la ruta al salón en tu app de mapas.</p>
+        <button id="btn-gps" class="boton primario ancho">📍 Usar mi ubicación</button>
+        <dl class="datos" id="datos-gps">
+          <dt>Latitud</dt><dd>—</dd><dt>Longitud</dt><dd>—</dd><dt>Precisión</dt><dd>—</dd><dt>Velocidad</dt><dd>—</dd>
+        </dl>
+        <a id="btn-ruta" class="boton ancho deshabilitado" target="_blank" rel="noopener">🗺 Abrir la ruta en Maps</a>
+        <p class="nota" id="nota-gps"></p>
+      </section>
+
+      <!-- ============ SORPRÉNDEME (acelerómetro) ============ -->
+      <section class="pantalla" id="p-agita" data-titulo="Sorpréndeme">
+        <div class="agita" id="agita">
+          <div class="icono-agita">📱</div>
+          <h2>¡Agita el celular!</h2>
+          <p>El acelerómetro detecta el movimiento y te recomienda un servicio al azar.</p>
+        </div>
+        <button id="btn-sensores" class="boton primario ancho">Activar sensor de movimiento</button>
+        <button id="btn-simular" class="boton ancho">Simular sacudida</button>
+        <div id="sugerencia" class="sugerencia oculto"></div>
+        <p class="nota" id="nota-agita"></p>
+      </section>
+
+      <!-- ============ MI TELÉFONO (capacidades) ============ -->
+      <section class="pantalla" id="p-telefono" data-titulo="Mi teléfono">
+        <p class="intro">Lo que esta app puede usar de tu dispositivo:</p>
+        <ul class="capacidades" id="capacidades"></ul>
+        <dl class="datos" id="datos-equipo"></dl>
+        <button id="btn-instalar" class="boton primario ancho oculto">⬇ Agregar a la pantalla de inicio</button>
+      </section>
+    </main>
+
+    <nav class="barra-inf" aria-label="Secciones">
+      <button data-ir="inicio" class="activo"><span>🏠</span>Inicio</button>
+      <button data-ir="look"><span>📷</span>Mi look</button>
+      <button data-ir="llegar"><span>📍</span>Llegar</button>
+      <button data-ir="agita"><span>✨</span>Sorpresa</button>
+      <button data-ir="telefono"><span>📱</span>Teléfono</button>
+    </nav>
+
+    <!-- Hoja inferior con el detalle de un servicio -->
+    <div class="hoja" id="hoja" hidden>
+      <div class="hoja-fondo" data-cerrar-hoja></div>
+      <div class="hoja-cuerpo" role="dialog" aria-modal="true" aria-labelledby="hoja-titulo">
+        <div class="asa"></div>
+        <h2 id="hoja-titulo"></h2>
+        <p id="hoja-texto"></p>
+        <a id="hoja-whatsapp" class="boton primario ancho" target="_blank" rel="noopener">💬 Pedir por WhatsApp</a>
+        <button class="boton ancho" data-cerrar-hoja>Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" role="status"></div>
+  <script src="/vendor/qrcode.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

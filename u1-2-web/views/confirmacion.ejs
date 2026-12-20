@@ -1,0 +1,19 @@
+<%- include('parciales/cabecera') %>
+<section class="caja confirmada">
+  <p class="sello">✓</p>
+  <h1>¡Cita confirmada!</h1>
+  <p>Guarda tu folio: lo necesitas para consultar o cancelar tu cita.</p>
+  <p class="folio"><%= cita.folio %></p>
+  <table class="tabla">
+    <tr><td>Servicio</td><td><%= cita.servicio.nombre %></td></tr>
+    <tr><td>Día</td><td><%= S.fechaLarga(cita.fecha) %></td></tr>
+    <tr><td>Hora</td><td><%= cita.hora %> a <%= cita.fin %></td></tr>
+    <tr><td>Precio</td><td><%= S.dinero(cita.servicio.precio) %></td></tr>
+    <tr><td>A nombre de</td><td><%= cita.nombre %> · <%= cita.telefono %></td></tr>
+  </table>
+  <div class="botones">
+    <a class="boton" href="/mi-cita">Consultar o cancelar</a>
+    <a class="boton primario" href="/">Volver al inicio</a>
+  </div>
+</section>
+<%- include('parciales/pie') %>

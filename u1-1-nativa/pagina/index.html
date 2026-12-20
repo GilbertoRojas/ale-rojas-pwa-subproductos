@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#8a6bb5" />
+  <meta name="description" content="AR Agenda: app nativa de Android de Ale Rojas · Salón y Spa, hecha con Kotlin y Jetpack Compose." />
+  <title>AR Agenda · App nativa de Android</title>
+  <link rel="icon" href="iconos/favicon-48.png" />
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+  <header class="heroe">
+    <div class="dentro">
+      <img src="iconos/icono-192.png" alt="Ícono de AR Agenda" width="150" height="150" />
+      <div>
+        <span class="etiqueta">Subproducto 1 · Unidad I · Aplicación nativa</span>
+        <h1>AR Agenda para Android</h1>
+        <p>La app <strong>nativa</strong> de Ale Rojas · Salón y Spa: escrita en Kotlin con Jetpack Compose, se instala en el celular y usa directamente las funciones de Android: notificaciones, alarmas, calendario, llamadas, WhatsApp y vibración.</p>
+        <div class="botones">
+          <a class="boton principal" href="https://github.com/GilbertoRojas/ale-rojas-pwa-subproductos/releases/download/apk-nativa/ale-rojas-agenda-nativa.apk">⬇ Descargar APK <small>Android 8.0 o más nuevo · 9 MB</small></a>
+          <a class="boton" href="https://github.com/GilbertoRojas/ale-rojas-pwa-subproductos/tree/main/u1-1-nativa/android">Ver el código</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <h2>Capturas en un Android 14 real (emulador)</h2>
+    <div class="galeria">
+      <figure><img src="capturas/1-servicios.jpg" width="216" height="480" alt="Pantalla de servicios" loading="lazy" /><figcaption>Servicios</figcaption></figure>
+      <figure><img src="capturas/2-reservar.jpg" width="216" height="480" alt="Pantalla para reservar" loading="lazy" /><figcaption>Reservar</figcaption></figure>
+      <figure><img src="capturas/3-mis-citas.jpg" width="216" height="480" alt="Mis citas" loading="lazy" /><figcaption>Mis citas</figcaption></figure>
+      <figure><img src="capturas/4-salon.jpg" width="216" height="480" alt="Información del salón" loading="lazy" /><figcaption>Salón</figcaption></figure>
+      <figure><img src="capturas/5-notificacion.jpg" width="216" height="480" alt="Notificación del sistema" loading="lazy" /><figcaption>Recordatorio</figcaption></figure>
+      <figure><img src="capturas/6-inicio-android.jpg" width="216" height="480" alt="Ícono en la pantalla de inicio" loading="lazy" /><figcaption>En la pantalla de inicio</figcaption></figure>
+    </div>
+
+    <h2>Cómo instalarla</h2>
+    <ol class="pasos">
+      <li>Abre esta página <strong>en el celular Android</strong> y toca «Descargar APK».</li>
+      <li>Al terminar la descarga, toca el archivo <code>ale-rojas-agenda-nativa.apk</code>.</li>
+      <li>Android pedirá permiso para «Instalar apps de origen desconocido»: actívalo para tu navegador. Es normal: la app no viene de Google Play.</li>
+      <li>Toca «Instalar» y luego «Abrir». La app queda con su ícono en la pantalla de inicio.</li>
+      <li>La primera vez que actives un recordatorio, Android pedirá permiso para mostrar notificaciones.</li>
+    </ol>
+    <p class="nota">El APK es una versión de prueba (firmada con la llave de depuración). Para publicarla en Google Play se firma con una llave propia y se sube como paquete <code>.aab</code>.</p>
+
+    <h2>Qué la hace una app nativa</h2>
+    <div class="tarjetas">
+      <div class="tarjeta"><strong>Lenguaje oficial</strong><span>Kotlin, el lenguaje que Google recomienda para Android.</span></div>
+      <div class="tarjeta"><strong>Interfaz nativa</strong><span>Jetpack Compose con Material Design 3: los mismos componentes del sistema.</span></div>
+      <div class="tarjeta"><strong>Notificaciones y alarmas</strong><span>AlarmManager programa el aviso una hora antes, aunque la app esté cerrada.</span></div>
+      <div class="tarjeta"><strong>Intents</strong><span>Abre el marcador, WhatsApp, el calendario y el menú para compartir del teléfono.</span></div>
+      <div class="tarjeta"><strong>Datos en el teléfono</strong><span>Las citas se guardan en el almacenamiento privado de la app (SharedPreferences).</span></div>
+      <div class="tarjeta"><strong>Se compila para Android</strong><span>Gradle genera un APK que se instala y corre directamente sobre el sistema.</span></div>
+    </div>
+
+    <h2>Tecnologías</h2>
+    <table>
+      <tr><th>Parte</th><th>Tecnología</th></tr>
+      <tr><td>Lenguaje</td><td>Kotlin 2.0</td></tr>
+      <tr><td>Interfaz</td><td>Jetpack Compose (Material 3)</td></tr>
+      <tr><td>Compilación</td><td>Gradle 8.11 · Android Gradle Plugin 8.7 · SDK 35 (mínimo Android 8.0, API 26)</td></tr>
+      <tr><td>APIs del sistema</td><td>NotificationManager, AlarmManager, BroadcastReceiver, Intents, CalendarContract, SharedPreferences</td></tr>
+      <tr><td>Compilación automática</td><td>GitHub Actions compila el APK, lo publica y toma estas capturas en un emulador</td></tr>
+    </table>
+  </main>
+  <footer>Subproducto 1 de la Unidad I · Gilberto Rojas Juárez · UTP · <a href="https://web.dev/learn/pwa/welcome?hl=es-419">Material de clase</a> · <a href="https://estetica-qogl.onrender.com">App principal del salón</a></footer>
+</body>
+</html>

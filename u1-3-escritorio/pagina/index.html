@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#8a6bb5" />
+  <meta name="description" content="AR Caja y Agenda: app de escritorio para Windows de Ale Rojas · Salón y Spa, hecha con Electron." />
+  <title>AR Caja y Agenda · App de escritorio para Windows</title>
+  <link rel="icon" href="iconos/favicon-48.png" />
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+  <header class="heroe">
+    <div class="dentro">
+      <img src="iconos/icono-192.png" alt="Ícono de AR Caja y Agenda" width="150" height="150" />
+      <div>
+        <span class="etiqueta">Subproducto 3 · Unidad I · Aplicación de escritorio</span>
+        <h1>AR Caja y Agenda para Windows</h1>
+        <p>El programa de <strong>escritorio</strong> para la computadora del salón: agenda semanal, cobros, corte de caja en PDF, respaldos y exportación a Excel. Funciona sin internet, vive en la bandeja del sistema y avisa de cada cita con notificaciones de Windows.</p>
+        <div class="botones">
+          <a class="boton principal" href="https://github.com/GilbertoRojas/ale-rojas-pwa-subproductos/releases/download/escritorio-windows/AR-Caja-y-Agenda-Setup-1.0.0.exe">⬇ Descargar instalador <small>Windows 10/11 · 64 bits</small></a>
+          <a class="boton" href="https://github.com/GilbertoRojas/ale-rojas-pwa-subproductos/releases/download/escritorio-windows/AR-Caja-y-Agenda-portable-1.0.0.exe">Versión portable (sin instalar)</a>
+          <a class="boton" href="vista-previa/index.html">Vista previa en el navegador</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <h2>Capturas</h2>
+    <div class="galeria">
+      <figure><img src="capturas/1-agenda.jpg" width="550" height="332" alt="Agenda semanal" loading="lazy" /><figcaption>Agenda de la semana</figcaption></figure>
+      <figure><img src="capturas/2-nueva-cita.jpg" width="550" height="332" alt="Nueva cita" loading="lazy" /><figcaption>Nueva cita (Ctrl + N)</figcaption></figure>
+      <figure><img src="capturas/3-cobro.jpg" width="550" height="332" alt="Cobro" loading="lazy" /><figcaption>Cobrar una cita atendida</figcaption></figure>
+      <figure><img src="capturas/4-caja.jpg" width="550" height="332" alt="Caja del día" loading="lazy" /><figcaption>Caja del día y corte en PDF</figcaption></figure>
+      <figure><img src="capturas/5-clientas.jpg" width="550" height="332" alt="Clientas" loading="lazy" /><figcaption>Clientas y sellos de lealtad</figcaption></figure>
+      <figure><img src="capturas/6-ajustes.jpg" width="550" height="332" alt="Ajustes" loading="lazy" /><figcaption>Ajustes, respaldos y atajos</figcaption></figure>
+    </div>
+
+    <h2>Cómo instalarla</h2>
+    <ol class="pasos">
+      <li>Descarga el <strong>instalador</strong> en la computadora con Windows 10 u 11.</li>
+      <li>Ábrelo. Como el programa no tiene firma digital de pago, Windows puede mostrar «Windows protegió tu PC»: elige <strong>Más información → Ejecutar de todas formas</strong>.</li>
+      <li>Sigue el asistente: elige la carpeta y deja marcada la opción de acceso directo en el escritorio.</li>
+      <li>Abre «AR Caja y Agenda» desde el escritorio o el menú Inicio. La primera vez trae datos de ejemplo; se borran en Ajustes.</li>
+      <li>¿No quieres instalar nada? Usa la <strong>versión portable</strong>: se abre con doble clic.</li>
+    </ol>
+    <p class="nota">La vista previa en el navegador usa el mismo código de la interfaz, pero sin las funciones de escritorio: menú nativo, bandeja del sistema, diálogos de Abrir/Guardar y archivo de datos en el disco.</p>
+
+    <h2>Qué la hace una app de escritorio</h2>
+    <div class="tarjetas">
+      <div class="tarjeta"><strong>Se instala en la computadora</strong><span>Instalador .exe, acceso directo y entrada en el menú Inicio.</span></div>
+      <div class="tarjeta"><strong>Menú y atajos</strong><span>Menú Archivo/Ver/Ayuda del sistema y atajos como Ctrl+N, Ctrl+S o Ctrl+P.</span></div>
+      <div class="tarjeta"><strong>Archivos del disco</strong><span>Guarda sus datos en un archivo JSON y usa los diálogos de Abrir y Guardar de Windows.</span></div>
+      <div class="tarjeta"><strong>Bandeja del sistema</strong><span>Al cerrar la ventana sigue junto al reloj y avisa 15 minutos antes de cada cita.</span></div>
+      <div class="tarjeta"><strong>Sin internet</strong><span>Todo funciona sin conexión: los datos están en la propia computadora.</span></div>
+      <div class="tarjeta"><strong>PDF y Excel</strong><span>Corte de caja en PDF y exportación de citas a CSV que abre Excel.</span></div>
+    </div>
+
+    <h2>Tecnologías</h2>
+    <table>
+      <tr><th>Parte</th><th>Tecnología</th></tr>
+      <tr><td>Marco de trabajo</td><td>Electron 33 (Chromium + Node.js)</td></tr>
+      <tr><td>Interfaz</td><td>HTML, CSS y JavaScript</td></tr>
+      <tr><td>Proceso principal</td><td>Node.js: ventana, menú, bandeja, diálogos, archivos, notificaciones</td></tr>
+      <tr><td>Seguridad</td><td>contextIsolation, sandbox, preload con contextBridge y política de seguridad de contenido (CSP)</td></tr>
+      <tr><td>Empaquetado</td><td>electron-builder: instalador NSIS y versión portable; GitHub Actions los compila en Windows</td></tr>
+    </table>
+  </main>
+  <footer>Subproducto 3 de la Unidad I · Gilberto Rojas Juárez · UTP · <a href="https://web.dev/learn/pwa/welcome?hl=es-419">Material de clase</a> · <a href="https://estetica-qogl.onrender.com">App principal del salón</a></footer>
+</body>
+</html>

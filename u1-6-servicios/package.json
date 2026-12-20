@@ -1,0 +1,15 @@
+{
+  "name": "ale-rojas-servicios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Subproducto 6 (Unidad I): aplicación orientada a servicios de Ale Rojas · Salón y Spa. Un API Gateway y cuatro servicios independientes que se comunican por HTTP/JSON.",
+  "main": "inicio.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node inicio.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

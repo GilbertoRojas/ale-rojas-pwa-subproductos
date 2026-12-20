@@ -1,0 +1,46 @@
+<%- include('parciales/cabecera') %>
+<section class="heroe">
+  <div>
+    <h1>Agenda tu cita en línea</h1>
+    <p>Consulta servicios y precios, elige el día y la hora que te queden y recibe un folio para consultar o cancelar tu cita cuando quieras.</p>
+    <div class="botones">
+      <a class="boton primario" href="/reservar">Reservar ahora</a>
+      <a class="boton" href="/servicios">Ver servicios</a>
+    </div>
+  </div>
+  <img src="/iconos/icono-512.png" alt="Logotipo de Ale Rojas Salón y Spa" width="220" height="220" />
+</section>
+
+<h2>Los más pedidos</h2>
+<div class="tarjetas">
+  <% destacados.forEach((s) => { %>
+    <article class="tarjeta">
+      <h3><%= s.nombre %></h3>
+      <p><%= s.descripcion %></p>
+      <p class="meta"><%= s.categoria %> · <%= S.duracion(s.minutos) %></p>
+      <div class="fila"><strong class="precio"><%= S.dinero(s.precio) %></strong>
+        <a class="boton chico" href="/reservar?servicio=<%= s.id %>">Reservar</a></div>
+    </article>
+  <% }) %>
+</div>
+
+<div class="dos-columnas">
+  <section class="caja">
+    <h2>Horario</h2>
+    <table class="tabla">
+      <% [1,2,3,4,5,6,0].forEach((d) => { %>
+        <tr class="<%= d === hoy.dia ? 'hoy' : '' %>"><td><%= S.DIAS[d] %></td><td><%= S.HORARIO[d][0] %> – <%= S.HORARIO[d][1] %></td></tr>
+      <% }) %>
+    </table>
+  </section>
+  <section class="caja">
+    <h2>¿Cómo funciona esta app web?</h2>
+    <ol>
+      <li>Tu navegador pide la página al servidor por internet (HTTP).</li>
+      <li>El servidor revisa la agenda, calcula los horarios libres y arma la página.</li>
+      <li>Al reservar, el formulario viaja al servidor, que valida y guarda la cita.</li>
+      <li>Todas las clientas y la encargada ven la misma agenda, al instante.</li>
+    </ol>
+  </section>
+</div>
+<%- include('parciales/pie') %>

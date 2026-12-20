@@ -16,14 +16,24 @@ Cada subproducto de la Unidad II tiene su propia aplicación, con su propio mani
 | 6 · Notificaciones | Recordatorios | Permiso, suscripción push con VAPID, notificación local, push desde el servidor, recordatorio programado con acciones, promoción con imagen | `6-notificaciones/` | Node.js + Express + web-push | https://ale-rojas-notificaciones.onrender.com |
 | 7 · Aportación Backend | Lista de espera | API REST de “Avísame si se libera un lugar”: horarios, citas, lista de espera, aviso push al cancelar, cola sin conexión con Background Sync | `7-backend/` | Node.js + Express + web-push | https://ale-rojas-lista-espera.onrender.com |
 
-### Unidad I · Subproducto 5: aplicación multiplataforma
+## Unidad I: una aplicación por cada tipo de aplicación
 
-| Subproducto | Aplicación | Qué demuestra | Carpeta | Tipo en Render | Enlace |
+| Subproducto | Tipo | Aplicación | Tecnología | Carpeta | Enlace |
 |---|---|---|---|---|---|
-| 5 · Multiplataforma (Unidad I) | Mi cita | Un solo código con **Ionic + Capacitor** para web, Android (APK), iPhone (Xcode) y escritorio (PWA); estilo Material o Cupertino según el sistema; APIs de Capacitor (`Preferences`, `Share`, `Haptics`, `Device`) | `5-multiplataforma/` | Sitio estático (Vite) | https://ale-rojas-multiplataforma.onrender.com |
+| 1 | Nativa | AR Agenda (Android) | Kotlin + Jetpack Compose; APK compilado con GitHub Actions | `u1-1-nativa/` | https://ale-rojas-nativa.onrender.com |
+| 2 | Web | Agenda web | Node.js + Express + EJS (cliente-servidor, páginas armadas en el servidor) | `u1-2-web/` | https://ale-rojas-web.onrender.com |
+| 3 | Escritorio | AR Caja y Agenda (Windows) | Electron; instalador `.exe` compilado con GitHub Actions | `u1-3-escritorio/` | https://ale-rojas-escritorio.onrender.com |
+| 4 | Móvil | Mi look | Web móvil: cámara, GPS, acelerómetro, brújula, vibración y gestos táctiles | `u1-4-movil/` | https://ale-rojas-movil.onrender.com |
+| 5 | Multiplataforma | Mi cita | Ionic + Capacitor: un código para web, Android, iOS y escritorio | `5-multiplataforma/` | https://ale-rojas-multiplataforma.onrender.com |
+| 6 | Orientada a servicios | Servicios conectados | API Gateway + 4 servicios Node.js independientes | `u1-6-servicios/` | https://ale-rojas-servicios.onrender.com |
 
-El APK de Android lo compila GitHub Actions y queda en **Releases**:
-https://github.com/GilbertoRojas/ale-rojas-pwa-subproductos/releases/tag/apk-multiplataforma
+Descargas (GitHub Releases):
+
+- APK nativo: https://github.com/GilbertoRojas/ale-rojas-pwa-subproductos/releases/download/apk-nativa/ale-rojas-agenda-nativa.apk
+- Instalador de Windows: https://github.com/GilbertoRojas/ale-rojas-pwa-subproductos/releases/download/escritorio-windows/AR-Caja-y-Agenda-Setup-1.0.0.exe
+- APK multiplataforma: https://github.com/GilbertoRojas/ale-rojas-pwa-subproductos/releases/download/apk-multiplataforma/ale-rojas-mi-cita.apk
+
+Panel de la app web: usuario `encargada`, contraseña `ale2026` (sólo para la demostración).
 
 > Si Render tuvo que cambiar algún nombre porque ya estaba ocupado, el enlace real es el que aparece en el panel de Render.
 
