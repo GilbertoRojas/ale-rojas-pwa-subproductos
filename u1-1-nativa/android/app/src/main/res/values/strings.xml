@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AR Agenda</string>
+    <string name="canal_recordatorios">Recordatorios de citas</string>
+    <string name="canal_descripcion">Avisos una hora antes de cada cita en el salón</string>
+</resources>

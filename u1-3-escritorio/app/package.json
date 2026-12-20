@@ -1,0 +1,39 @@
+{
+  "name": "ale-rojas-caja",
+  "productName": "AR Caja y Agenda",
+  "version": "1.0.0",
+  "description": "App de escritorio de Ale Rojas · Salón y Spa: agenda semanal, cobros y corte de caja. Subproducto 3 de la Unidad I.",
+  "author": "Gilberto Rojas Juárez",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "capturas": "electron . --capturas capturas",
+    "dist": "electron-builder --win nsis portable --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.alerojas.caja",
+    "productName": "AR Caja y Agenda",
+    "copyright": "Gilberto Rojas Juárez · UTP",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "renderer/**/*", "build/bandeja.png", "build/icon.png"],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": ["nsis", "portable"]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "AR Caja y Agenda",
+      "artifactName": "AR-Caja-y-Agenda-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "AR-Caja-y-Agenda-portable-${version}.exe"
+    }
+  }
+}

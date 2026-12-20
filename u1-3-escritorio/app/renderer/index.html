@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AR Caja y Agenda</title>
+  <link rel="icon" href="icono.png" />
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ============ Barra lateral ============ -->
+    <aside class="lateral">
+      <div class="marca">
+        <img src="logo.png" alt="" width="48" height="48" />
+        <div><strong>Ale Rojas</strong><span>Caja y agenda</span></div>
+      </div>
+      <nav class="menu" aria-label="Secciones">
+        <button data-vista="agenda" class="activo"><span class="ico">▦</span>Agenda <kbd>Ctrl 1</kbd></button>
+        <button data-vista="caja"><span class="ico">$</span>Caja del día <kbd>Ctrl 2</kbd></button>
+        <button data-vista="clientas"><span class="ico">☺</span>Clientas <kbd>Ctrl 3</kbd></button>
+        <button data-vista="ajustes"><span class="ico">⚙</span>Ajustes <kbd>Ctrl 4</kbd></button>
+      </nav>
+      <div class="pie-lateral">
+        <div id="estado-guardado">Sin cambios</div>
+        <div id="estado-red" class="pastilla"></div>
+      </div>
+    </aside>
+
+    <!-- ============ Contenido ============ -->
+    <main class="contenido">
+      <div id="aviso-modo" class="aviso oculto"></div>
+
+      <!-- AGENDA -->
+      <section id="vista-agenda" class="vista">
+        <header class="barra">
+          <div>
+            <h1>Agenda de la semana</h1>
+            <p id="rango-semana" class="sub"></p>
+          </div>
+          <div class="acciones">
+            <button id="sem-anterior" title="Semana anterior">◀</button>
+            <button id="sem-hoy">Hoy</button>
+            <button id="sem-siguiente" title="Semana siguiente">▶</button>
+            <button id="btn-nueva" class="primario">+ Nueva cita <kbd>Ctrl N</kbd></button>
+          </div>
+        </header>
+        <div class="resumen" id="resumen-semana"></div>
+        <div class="leyenda">
+          <span class="muestra pendiente"></span>Pendiente
+          <span class="muestra atendida"></span>Atendida
+          <span class="muestra cancelada"></span>Cancelada
+          <span class="muestra cerrado"></span>Salón cerrado
+        </div>
+        <div class="semana-scroll"><div id="semana" class="semana"></div></div>
+      </section>
+
+      <!-- CAJA -->
+      <section id="vista-caja" class="vista oculto">
+        <header class="barra">
+          <div>
+            <h1>Caja del día</h1>
+            <p class="sub">Cobros registrados y corte de caja</p>
+          </div>
+          <div class="acciones">
+            <input type="date" id="fecha-caja" aria-label="Fecha del corte" />
+            <button id="btn-cobro">+ Cobro sin cita</button>
+            <button id="btn-csv-caja">Exportar CSV</button>
+            <button id="btn-corte" class="primario">Corte en PDF <kbd>Ctrl P</kbd></button>
+          </div>
+        </header>
+        <div class="tarjetas" id="totales-caja"></div>
+        <table class="tabla">
+          <thead><tr><th>Hora</th><th>Clienta</th><th>Concepto</th><th>Método</th><th class="num">Propina</th><th class="num">Monto</th></tr></thead>
+          <tbody id="tabla-caja"></tbody>
+        </table>
+      </section>
+
+      <!-- CLIENTAS -->
+      <section id="vista-clientas" class="vista oculto">
+        <header class="barra">
+          <div>
+            <h1>Clientas</h1>
+            <p class="sub">Historial y tarjeta de lealtad (5 sellos = 1 servicio gratis)</p>
+          </div>
+          <div class="acciones">
+            <input type="search" id="buscar" placeholder="Buscar por nombre o teléfono (Ctrl F)" />
+          </div>
+        </header>
+        <table class="tabla">
+          <thead><tr><th>Clienta</th><th>Teléfono</th><th class="num">Visitas</th><th>Sellos</th><th>Última visita</th><th class="num">Total gastado</th></tr></thead>
+          <tbody id="tabla-clientas"></tbody>
+        </table>
+      </section>
+
+      <!-- AJUSTES -->
+      <section id="vista-ajustes" class="vista oculto">
+        <header class="barra">
+          <div>
+            <h1>Ajustes</h1>
+            <p class="sub">Datos, respaldos e información del equipo</p>
+          </div>
+        </header>
+        <div class="rejilla-ajustes">
+          <div class="panel">
+            <h2>Datos</h2>
+            <p id="ruta-datos" class="mono"></p>
+            <div class="botones">
+              <button id="btn-respaldo">Guardar respaldo… <kbd>Ctrl S</kbd></button>
+              <button id="btn-abrir">Abrir respaldo… <kbd>Ctrl O</kbd></button>
+              <button id="btn-csv">Exportar citas (CSV) <kbd>Ctrl E</kbd></button>
+              <button id="btn-carpeta">Abrir carpeta de datos</button>
+              <button id="btn-reiniciar" class="peligro">Borrar todo y empezar de cero</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Este equipo</h2>
+            <dl id="info-sistema" class="info"></dl>
+          </div>
+          <div class="panel">
+            <h2>Notificaciones</h2>
+            <p>La app avisa 15 minutos antes de cada cita, aunque la ventana esté cerrada (sigue en la bandeja del sistema, junto al reloj).</p>
+            <button id="btn-probar-aviso">Probar notificación</button>
+          </div>
+          <div class="panel">
+            <h2>Atajos de teclado</h2>
+            <dl class="info">
+              <dt>Ctrl + N</dt><dd>Nueva cita</dd>
+              <dt>Ctrl + Shift + N</dt><dd>Cobro sin cita</dd>
+              <dt>Ctrl + S / Ctrl + O</dt><dd>Guardar / abrir respaldo</dd>
+              <dt>Ctrl + E</dt><dd>Exportar citas a CSV</dd>
+              <dt>Ctrl + P</dt><dd>Corte de caja en PDF</dd>
+              <dt>Ctrl + 1 … 4</dt><dd>Cambiar de sección</dd>
+              <dt>Ctrl + F</dt><dd>Buscar clienta</dd>
+              <dt>Ctrl + H</dt><dd>Ir a hoy</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============ Ventanas emergentes ============ -->
+  <dialog id="dlg-cita">
+    <form id="form-cita" method="dialog">
+      <h2 id="titulo-cita">Nueva cita</h2>
+      <label>Clienta<input name="clienta" list="lista-clientas" required maxlength="60" autocomplete="off" /></label>
+      <datalist id="lista-clientas"></datalist>
+      <label>Teléfono<input name="telefono" inputmode="tel" pattern="\d{10}" maxlength="10" required placeholder="10 dígitos" /></label>
+      <label>Servicio<select name="servicioId" required></select></label>
+      <div class="dos">
+        <label>Día<input type="date" name="fecha" required /></label>
+        <label>Hora<select name="hora" required></select></label>
+      </div>
+      <label>Notas<input name="notas" maxlength="120" placeholder="Opcional" /></label>
+      <p class="error" id="error-cita"></p>
+      <div class="botones-dlg">
+        <button type="button" data-cerrar>Cancelar</button>
+        <button type="submit" class="primario">Guardar cita</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-detalle">
+    <div class="detalle">
+      <h2 id="det-titulo"></h2>
+      <dl class="info" id="det-info"></dl>
+      <div class="botones-dlg">
+        <button type="button" data-cerrar>Cerrar</button>
+        <button type="button" id="det-cancelar" class="peligro">Cancelar cita</button>
+        <button type="button" id="det-cobrar" class="primario">Atendida y cobrar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-cobro">
+    <form id="form-cobro" method="dialog">
+      <h2 id="titulo-cobro">Registrar cobro</h2>
+      <p id="cobro-desc" class="sub"></p>
+      <label id="lbl-concepto">Concepto<input name="concepto" maxlength="80" /></label>
+      <label id="lbl-clienta-cobro">Clienta<input name="clienta" maxlength="60" list="lista-clientas" /></label>
+      <div class="dos">
+        <label>Monto (MXN)<input type="number" name="monto" min="0" step="10" required /></label>
+        <label>Propina<input type="number" name="propina" min="0" step="10" value="0" /></label>
+      </div>
+      <fieldset class="metodos">
+        <legend>Método de pago</legend>
+        <label><input type="radio" name="metodo" value="Efectivo" checked /> Efectivo</label>
+        <label><input type="radio" name="metodo" value="Tarjeta" /> Tarjeta</label>
+        <label><input type="radio" name="metodo" value="Transferencia" /> Transferencia</label>
+      </fieldset>
+      <p class="error" id="error-cobro"></p>
+      <div class="botones-dlg">
+        <button type="button" data-cerrar>Cancelar</button>
+        <button type="submit" class="primario">Registrar cobro</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <!-- Sólo se ve al imprimir el corte de caja -->
+  <section id="impresion" aria-hidden="true"></section>
+
+  <script src="datos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

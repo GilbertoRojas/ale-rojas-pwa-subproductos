@@ -1,0 +1,75 @@
+# Arma el instalador de Windows de la app de escritorio (Electron) del
+# subproducto 3 de la Unidad I y lo publica en Releases.
+name: Instalador Windows · app de escritorio
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "u1-3-escritorio/app/**"
+      - ".github/workflows/escritorio-windows.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: u1-3-escritorio/app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: u1-3-escritorio/app/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Crear instalador y versión portable (.exe)
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npx electron-builder --win nsis portable --publish never
+
+      - name: Publicar en Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: escritorio-windows
+          name: "AR Caja y Agenda · app de escritorio para Windows"
+          body: |
+            App de **escritorio** de Ale Rojas · Salón y Spa, hecha con **Electron** (Node.js + Chromium).
+            Subproducto 3 de la Unidad I (Aplicaciones Web Progresivas, UTP).
+
+            - `AR-Caja-y-Agenda-Setup-1.0.0.exe`: instalador (crea acceso directo en el escritorio y en el menú Inicio).
+            - `AR-Caja-y-Agenda-portable-1.0.0.exe`: versión portable, se abre sin instalar.
+
+            Windows puede mostrar «Windows protegió tu PC» porque el programa no tiene firma digital de pago:
+            elige «Más información» → «Ejecutar de todas formas».
+            Página de la app: https://ale-rojas-escritorio.onrender.com
+          files: u1-3-escritorio/app/dist/*.exe
+          make_latest: false
+
+      - name: Capturas de la app en Windows
+        run: npx electron . --capturas capturas
+        timeout-minutes: 3
+        continue-on-error: true
+
+      - name: Guardar capturas en la rama capturas-escritorio
+        continue-on-error: true
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/cap && cp capturas/*.png /tmp/cap/
+          cd "$GITHUB_WORKSPACE"
+          git checkout --orphan capturas-escritorio
+          git rm -rf -q .
+          cp /tmp/cap/*.png .
+          git add *.png
+          git commit -q -m "Capturas de la app de escritorio (Windows)"
+          git push -f origin capturas-escritorio
